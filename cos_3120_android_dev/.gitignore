@@ -1,0 +1,14 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin
+local.properties
+
+# local.properties is listed twice so it's ignored in every folder. Your API key goes
+# there from Session 3 on, and it should never end up on GitHub.
