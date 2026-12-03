@@ -1,3 +1,6 @@
+import os
+import shutil
+
 import cv2
 import numpy as np
 
@@ -8,7 +11,7 @@ from models.model_abc import ModelABC
 class ImageSimilarity:
     def __init__(self, model_name: str, threshold: float, image_paths: list[str]):
         self.model: ModelABC = ModelABC.load_model(model_name)
-        self.threshold: float = threshold
+        self.threshold: float = threshold if threshold is not None else self.model.threshold
         self.image_paths: list[str] = image_paths
 
         # used later in the program
@@ -19,6 +22,7 @@ class ImageSimilarity:
         self.groups = {}
 
     def __load_batch(self, start: int) -> None:
+        self.images = []
         for path in self.image_paths[start:start + self.batch_size]:
             img = load_image(path)
 
@@ -45,8 +49,6 @@ class ImageSimilarity:
         print()
 
         self.embeddings = np.concatenate(self.embeddings)
-        self.image_paths = self.proven_paths
-        self.proven_paths = []
 
     def _group(self):
         n = len(self.embeddings)
@@ -75,5 +77,13 @@ class ImageSimilarity:
         # todo -> export report to CSV file
 
     def export_grouped_folder(self, output_folder: str):
-        ...
-        # todo -> export grouped photos to folder
+        shutil.rmtree(output_folder, ignore_errors=True)
+
+        for num, group in enumerate(self.groups):
+            group_folder = f"{output_folder}/group_{num + 1}"
+            os.makedirs(group_folder, exist_ok=True)
+            print(f"exporting {num + 1}/{len(self.groups)} groups", end="\r", flush=True)
+            for i, score in group:
+                file_name = f"{score:.3f}_{os.path.basename(self.proven_paths[i])}"
+                shutil.copy2(self.proven_paths[i], f"{group_folder}/{file_name}")
+        print()

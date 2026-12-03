@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--train", action="store_true",
                         help="train the custom CNN model (requires a train_data folder)", required=False)
     parser.add_argument("--output_csv", type=str, help="output CSV file name", required=False, default="results.csv")
-    parser.add_argument("--output_folder", type=str, help="grouped folder name", required=False, default="grouped")
+    parser.add_argument("--output_folder", type=str, help="grouped folder name", required=False, default="results")
 
     args = parser.parse_args()
 
@@ -38,7 +38,7 @@ def main():
 
     image_similarity = ImageSimilarity(
         model_name=args.model,
-        threshold=args.threshold if args.threshold is not None else 0.5,
+        threshold=args.threshold,
         image_paths=image_paths,
     )
 
