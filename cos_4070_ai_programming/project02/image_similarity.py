@@ -1,5 +1,7 @@
+import csv
 import os
 import shutil
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -73,8 +75,15 @@ class ImageSimilarity:
         self._group()
 
     def export_report(self, output_csv: str):
-        ...
-        # todo -> export report to CSV file
+        with open(output_csv, "w", newline="") as csvfile:
+            writer = csv.writer(csvfile)
+            writer.writerow(["group", "path", "similarity"])
+
+            for num, group in enumerate(self.groups):
+                for i, score in group:
+                    writer.writerow([num + 1, self.proven_paths[i], score])
+
+            print(f"reported {len(self.groups)} groups to {Path(output_csv).resolve()}")
 
     def export_grouped_folder(self, output_folder: str):
         shutil.rmtree(output_folder, ignore_errors=True)
@@ -82,8 +91,11 @@ class ImageSimilarity:
         for num, group in enumerate(self.groups):
             group_folder = f"{output_folder}/group_{num + 1}"
             os.makedirs(group_folder, exist_ok=True)
+
             print(f"exporting {num + 1}/{len(self.groups)} groups", end="\r", flush=True)
+
             for i, score in group:
                 file_name = f"{score:.3f}_{os.path.basename(self.proven_paths[i])}"
                 shutil.copy2(self.proven_paths[i], f"{group_folder}/{file_name}")
-        print()
+
+        print(f"exported {len(self.groups)} groups to {Path(output_folder).resolve()}")
