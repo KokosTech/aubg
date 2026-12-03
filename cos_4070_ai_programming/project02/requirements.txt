@@ -4,3 +4,4 @@ Pillow==13.0.0
 torch==2.15.0
 torchvision==0.29.2
 matplotlib==3.10.8
+transformers==5.25.1
