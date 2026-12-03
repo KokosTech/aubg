@@ -42,7 +42,7 @@ def main():
         image_paths=image_paths,
     )
 
-    image_similarity.compute()
+    image_similarity.run()
     image_similarity.export_report(args.output_csv)
     image_similarity.export_grouped_folder(args.output_folder)
 
