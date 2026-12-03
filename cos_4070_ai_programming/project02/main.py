@@ -9,6 +9,7 @@
 import argparse
 
 from functions.scan_folder import find_images
+from image_similarity import ImageSimilarity
 from models import MODELS
 
 
@@ -35,15 +36,15 @@ def main():
         # todo -> train custom CNN
         pass
 
-    # todo -> model selection
-    threshold = args.threshold if args.threshold is not None else 0.5
-    # todo -> use model to compute photo embeddings
-    # todo -> group similar photos based on results and their matix
-    # todo -> create CSV report
-    # todo -> make a grouped folder (optional)
+    image_similarity = ImageSimilarity(
+        model_name=args.model,
+        threshold=args.threshold if args.threshold is not None else 0.5,
+        image_paths=image_paths,
+    )
 
-    pass
-
+    image_similarity.compute()
+    image_similarity.export_report(args.output_csv)
+    image_similarity.export_grouped_folder(args.output_folder)
 
 if __name__ == "__main__":
     main()
