@@ -15,7 +15,7 @@ class ImageSimilarity:
         self.batch_size: int = 32
         self.images: list[cv2.Mat] = []
         self.proven_paths: list[str] = []
-        self.embeddings: list = []
+        self.embeddings = []
         self.groups = {}
 
     def __load_batch(self, start: int) -> None:
@@ -44,6 +44,7 @@ class ImageSimilarity:
                   end="\r", flush=True)
         print()
 
+        self.embeddings = np.concatenate(self.embeddings)
         self.image_paths = self.proven_paths
         self.proven_paths = []
 
