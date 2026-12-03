@@ -1,0 +1,1 @@
+MODELS = ["pretrained_cnn", "custom_cnn", "phash", "openai_clip"]
