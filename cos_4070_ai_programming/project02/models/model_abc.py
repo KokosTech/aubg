@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+import cv2
 import numpy as np
 
 
@@ -23,5 +24,5 @@ class ModelABC(ABC):
                 return PretrainedCNN()
 
     @abstractmethod
-    def embed(self, images: list[np.ndarray]) -> list[np.ndarray]:
+    def embed(self, images: list[cv2.Mat]) -> list[np.ndarray]:
         raise NotImplementedError()

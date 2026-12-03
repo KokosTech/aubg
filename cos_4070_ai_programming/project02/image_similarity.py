@@ -1,5 +1,7 @@
+import cv2
 import numpy as np
 
+from functions.images import load_image
 from models.model_abc import ModelABC
 
 
@@ -11,7 +13,7 @@ class ImageSimilarity:
 
         # used later in the program
         self.batch_size: int = 32
-        self.images: list[np.ndarray] = []
+        self.images: list[cv2.Mat] = []
         self.proven_paths: list[str] = []
         self.embeddings: list[np.ndarray] = []
 
@@ -31,8 +33,12 @@ class ImageSimilarity:
             self.__load_batch(start)
             if self.images:
                 self.embeddings.append(self.model.embed(self.images))
-            print(f"loaded {min(start + self.batch_size, len(self.image_paths))}/{len(self.image_paths)} photos", end="\r", flush=True)
+            print(f"loaded {min(start + self.batch_size, len(self.image_paths))}/{len(self.image_paths)} photos",
+                  end="\r", flush=True)
         print()
+
+        self.image_paths = self.proven_paths
+        self.proven_paths = []
 
     def _group(self):
         ...

@@ -11,7 +11,7 @@ class PHash(ModelABC):
     hash_size: int = 8
     dct_size: int = 32
 
-    def embed(self, images: list[np.ndarray]) -> list[np.ndarray]:
+    def embed(self, images: list[cv2.Mat]) -> list[np.ndarray]:
         hashes = []
 
         for img in images:
