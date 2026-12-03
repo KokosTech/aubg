@@ -11,7 +11,7 @@ OPENAI_CLIP_MODEL_NAME = "openai/clip-vit-base-patch32"
 
 
 class OpenAIClip(ModelABC):
-    threshold = 0.9
+    threshold = 0.97  # this is genuinely surprisingly good at .97, i think it may be the best model
 
     def __init__(self):
         self.device = get_device()
