@@ -15,7 +15,8 @@ class ImageSimilarity:
         self.batch_size: int = 32
         self.images: list[cv2.Mat] = []
         self.proven_paths: list[str] = []
-        self.embeddings: list[np.ndarray] = []
+        self.embeddings: list = []
+        self.groups = {}
 
     def __load_batch(self, start: int) -> None:
         for path in self.image_paths[start:start + self.batch_size]:
@@ -27,6 +28,12 @@ class ImageSimilarity:
 
             self.images.append(img)
             self.proven_paths.append(path)
+
+    # union-find helper function to find the root of a group
+    def __root(self, parent: list[int], i: int) -> int:
+        if parent[i] != i:
+            parent[i] = self.__root(parent, parent[i])
+        return parent[i]
 
     def _compute(self):
         for start in range(0, len(self.image_paths), self.batch_size):
@@ -41,11 +48,26 @@ class ImageSimilarity:
         self.proven_paths = []
 
     def _group(self):
-        ...
-        # todo -> group similar photos based on results and their matix
+        n = len(self.embeddings)
+        parent = list(range(n))  # union-find: each photo starts in its own group
+        best = np.zeros(n)
+
+        sims = self.embeddings @ self.embeddings.T
+        for row, col in zip(*np.nonzero(sims >= self.threshold)):
+            if row < col:
+                best[row] = max(best[row], sims[row, col])
+                best[col] = max(best[col], sims[row, col])
+                parent[self.__root(parent, col)] = self.__root(parent, row)  # join the two groups
+
+        for i in range(n):
+            root = self.__root(parent, i)
+            self.groups.setdefault(root, []).append((i, float(best[i])))
+
+        self.groups = sorted((g for g in self.groups.values() if len(g) > 1), key=len, reverse=True)
 
     def run(self):
         self._compute()
+        self._group()
 
     def export_report(self, output_csv: str):
         ...
