@@ -22,10 +22,11 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_right", "move_left")
 		
 	if direction:
-		sprite.flip_h = direction < 0
+		sprite.flip_h = direction > 0
 		velocity.x = direction * jump_velocity
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 
 	move_and_slide()
+	
 	

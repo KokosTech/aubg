@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://di1r57a2vgd4k"]
 
 [ext_resource type="Texture2D" uid="uid://dpqom5xs5tx6l" path="res://assets/environmenrs/level01_parliament_exterior/parliament_intro_bg.png" id="1_54usj"]
+[ext_resource type="Script" uid="uid://dq678ul3vhrcn" path="res://scripts/levels/ndk.gd" id="1_exe0b"]
 [ext_resource type="Texture2D" uid="uid://cxplqe6gli5ok" path="res://assets/tilesets/yellow_pave.png" id="2_ekeuu"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="3_mog1s"]
 
@@ -14,6 +15,7 @@ size = Vector2(20, 184)
 
 [node name="ParliamentParkour" type="Node2D" unique_id=1157926618]
 texture_filter = 1
+script = ExtResource("1_exe0b")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=209871294]
 texture_filter = 1
@@ -29,8 +31,8 @@ physics_material_override = SubResource("PhysicsMaterial_6so8p")
 [node name="Polygon2D" type="Polygon2D" parent="Environment/Ground" unique_id=396110119]
 texture_repeat = 2
 texture = ExtResource("2_ekeuu")
-texture_offset = Vector2(0.11, -0.03)
-texture_scale = Vector2(-10.67, -10.67)
+texture_offset = Vector2(-0.19, 3.44)
+texture_scale = Vector2(6.1, 6.1)
 polygon = PackedVector2Array(-166, 78, -166, 75, 154, 75, 154, 91, -166, 91)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Ground" unique_id=1305341601]
