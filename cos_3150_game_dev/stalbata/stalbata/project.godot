@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 GameState="*uid://c6ymnfpd1t11w"
 SceneManager="*uid://ch1pv8tvjtpbf"
+Dialogue="*uid://dvbm4vga58riu"
 
 [display]
 
