@@ -1,6 +1,8 @@
 test_no_upload/
 results/
 train_data/
+results.csv
+*.pt
 # from https://github.com/github/gitignore/blob/main/Python.gitignore
 # Byte-compiled / optimized / DLL files
 __pycache__/
