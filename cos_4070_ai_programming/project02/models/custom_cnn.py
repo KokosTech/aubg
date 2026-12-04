@@ -11,7 +11,7 @@ from models.model_abc import ModelABC
 
 
 class CustomCNN(ModelABC):
-    threshold = 0.80
+    threshold = 0.90
 
     def __init__(self, model_file):
         if not Path(model_file).exists():
@@ -19,7 +19,9 @@ class CustomCNN(ModelABC):
             exit(-1)
 
         self.device = get_device()
-        self.model = CustomCNNModel(model_file=model_file, device=self.device)
+        self.model = CustomCNNModel()
+        self.model.load_state_dict(torch.load(model_file, map_location=self.device))
+        self.model.eval().to(self.device)
 
     def embed(self, images):
         batch = torch.from_numpy(np.stack([to_cnn_input(img, SIZE) for img in images]))

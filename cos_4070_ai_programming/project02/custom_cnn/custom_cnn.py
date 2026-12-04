@@ -24,14 +24,16 @@ def convert_block(c_in, c_out, stride=1):
 
 
 class CustomCNNModel(nn.Module):
-    def __init__(self, model_file: str, device: str):
+    def __init__(self):
         super().__init__()
 
-        self.features = nn.Sequential(
-            *[convert_block(c_in, c_out, stride) for c_in, c_out, stride in [(3, 32, 2), (32, 64, 2), (64, 128, 2)]])
-        self.head = nn.Linear(128, 128)
-        self.load_state_dict(torch.load(model_file, map_location=device))
-        self.eval().to(device)
+        layers, channels = [convert_block(3, 32, stride=2)], 32
+        for width in (32, 64, 128, 256):
+            layers += [convert_block(channels, width), convert_block(width, width), nn.MaxPool2d(2)]
+            channels = width
+
+        self.features = nn.Sequential(*layers)
+        self.head = nn.Sequential(nn.Linear(channels, 128), nn.BatchNorm1d(128))
 
     def forward(self, x):
         x = self.features(x).mean(dim=(2, 3))
