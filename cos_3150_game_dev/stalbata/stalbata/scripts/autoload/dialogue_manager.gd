@@ -17,10 +17,6 @@ func _ready() -> void:
 	dialogue_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	dialogue_box.visible = false
 
-	start_dialogue([
-		"Freezing the game...",
-		"And unfreezing it now!"
-	])
 
 func start_dialogue(lines: Array[String]):
 	# pause game no moves

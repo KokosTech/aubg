@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="stalbata"
-run/main_scene="uid://b8obufh6trypr"
+run/main_scene="uid://dpbq03ys80qmx"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"

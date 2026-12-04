@@ -1,14 +1,14 @@
 extends CanvasLayer
 
 const SCENES := {
-	#"title": "res://scenes/ui/title.tscn",
+	"title": "res://scenes/ui/title.tscn",
 	#"intro": "res://scenes/ui/intro.tscn",
-	#"subway": "res://scenes/levels/level00_ndk/subway.tscn",
+	#"ndk_subway": "res://scenes/levels/level00_ndk/subway.tscn",
 	"ndk": "res://scenes/levels/level00_ndk/ndk.tscn",
 	"parliament_front": "res://scenes/levels/level01_parliament_exterior/front.tscn",
-	#"parkour": "res://scenes/levels/level01_parliament_exterior/parkour.tscn",
-	#"vents": "res://scenes/levels/level02_parliament_vent/vents.tscn",
-	#"basement": "res://scenes/levels/level03_parliament_basement/basement.tscn",
+	#"parliament_wall": "res://scenes/levels/level01_parliament_exterior/parkour.tscn",
+	#"parliament_vents": "res://scenes/levels/level02_parliament_vent/vents.tscn",
+	#"parliament_basement": "res://scenes/levels/level03_parliament_basement/basement.tscn",
 	#"to_be_continued": "res://scenes/ui/to_be_continued.tscn",
 }
 
@@ -31,7 +31,7 @@ func change_scene(path: String, title_text := "") -> void:
 		title.visible = true
 		await get_tree().create_timer(1.5).timeout
 		title.visible = false
-	get_tree().change_scene_to_file(path)
+	get_tree().change_scene_to_file(SCENES[path])
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.4).finished
