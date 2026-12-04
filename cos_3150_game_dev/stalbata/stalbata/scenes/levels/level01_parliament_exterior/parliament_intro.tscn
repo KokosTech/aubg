@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://di1r57a2vgd4k"]
+
+[ext_resource type="Texture2D" uid="uid://dpqom5xs5tx6l" path="res://assets/environmenrs/level01_parliament_exterior/parliament_intro_bg.png" id="1_54usj"]
+[ext_resource type="Texture2D" uid="uid://cxplqe6gli5ok" path="res://assets/tilesets/yellow_pave.png" id="2_ekeuu"]
+[ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="3_mog1s"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6so8p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
+size = Vector2(320, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndve2"]
+size = Vector2(20, 184)
+
+[node name="ParliamentParkour" type="Node2D" unique_id=1157926618]
+texture_filter = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=209871294]
+texture_filter = 1
+position = Vector2(160, 90)
+texture = ExtResource("1_54usj")
+
+[node name="Environment" type="Node2D" parent="." unique_id=1080539230]
+
+[node name="Ground" type="StaticBody2D" parent="Environment" unique_id=911228956]
+position = Vector2(166, 89)
+physics_material_override = SubResource("PhysicsMaterial_6so8p")
+
+[node name="Polygon2D" type="Polygon2D" parent="Environment/Ground" unique_id=396110119]
+texture_repeat = 2
+texture = ExtResource("2_ekeuu")
+texture_offset = Vector2(0.11, -0.03)
+texture_scale = Vector2(-10.67, -10.67)
+polygon = PackedVector2Array(-166, 78, -166, 75, 154, 75, 154, 91, -166, 91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Ground" unique_id=1305341601]
+position = Vector2(-6, 85)
+shape = SubResource("RectangleShape2D_6so8p")
+
+[node name="Player" parent="." unique_id=1847804509 instance=ExtResource("3_mog1s")]
+position = Vector2(13, 164)
+
+[node name="LevelBounds" type="StaticBody2D" parent="." unique_id=1145085900]
+
+[node name="Right Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1360812648]
+position = Vector2(330, 92)
+shape = SubResource("RectangleShape2D_ndve2")
+
+[node name="Left Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1963109518]
+position = Vector2(-10, 92)
+shape = SubResource("RectangleShape2D_ndve2")

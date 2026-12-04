@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b748dad888nf2"]
+
+[ext_resource type="Texture2D" uid="uid://cf4ukhl1673vo" path="res://assets/environmenrs/level00_ndk/ndk_map.png" id="1_dib3v"]
+[ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_mpaap"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mpaap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6w3f"]
+size = Vector2(946, 20)
+
+[node name="Scene01Ndk" type="Node2D" unique_id=953149273]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1896452355]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("1_dib3v")
+centered = false
+
+[node name="Environment" type="Node2D" parent="." unique_id=923230963]
+
+[node name="Ground" type="StaticBody2D" parent="Environment" unique_id=1880765191]
+position = Vector2(166, 89)
+physics_material_override = SubResource("PhysicsMaterial_mpaap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Ground" unique_id=1217047776]
+position = Vector2(308, 18)
+shape = SubResource("RectangleShape2D_i6w3f")
+
+[node name="Player" parent="Environment" unique_id=1847804509 instance=ExtResource("2_mpaap")]
+position = Vector2(12, 97)

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bxb50xu5gq7op"]
+
+[ext_resource type="Texture2D" uid="uid://djgv73bvemk16" path="res://assets/characters/player/robert_pattinson_original.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://bsganvb081a5p" path="res://scripts/player/player.gd" id="1_dovo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndve2"]
+size = Vector2(15, 34)
+
+[node name="Player" type="CharacterBody2D" unique_id=1847804509]
+texture_filter = 1
+script = ExtResource("1_dovo2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1153274201]
+texture = ExtResource("1_8afob")
+offset = Vector2(0, -19.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=901588767]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_ndve2")
