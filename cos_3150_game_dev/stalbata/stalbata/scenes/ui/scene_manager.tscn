@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://ch1pv8tvjtpbf"]
 
 [ext_resource type="Script" uid="uid://usxvh13omd74" path="res://scripts/autoload/scene_manager.gd" id="1_iaffs"]
+[ext_resource type="FontFile" uid="uid://cy686kuovpys0" path="res://assets/fonts/font.ttf" id="2_7ui7j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4v1qu"]
+font = ExtResource("2_7ui7j")
+font_size = 24
 
 [node name="SceneManager" type="CanvasLayer" unique_id=1096691180]
 layer = 1000
@@ -21,5 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+text = "Quick Brown Fox"
+label_settings = SubResource("LabelSettings_4v1qu")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _on_start() -> void:
 	start_button.disabled
-	SceneManager.change_scene("ndk")
+	SceneManager.change_scene("ndk", "September 11th 2028")
 
 
 func _on_quit() -> void:
