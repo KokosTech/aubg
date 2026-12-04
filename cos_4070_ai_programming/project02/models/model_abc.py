@@ -18,7 +18,7 @@ class ModelABC(ABC):
                 return OpenAIClip()
             case "custom_cnn":
                 from models.custom_cnn import CustomCNN
-                return CustomCNN()
+                return CustomCNN("custom_cnn.pt")
             case _:
                 from models.pretrained_cnn import PretrainedCNN
                 return PretrainedCNN()

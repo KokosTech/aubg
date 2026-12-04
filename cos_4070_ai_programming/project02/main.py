@@ -33,8 +33,11 @@ def main():
         exit(-1)
 
     if args.train:
-        # todo -> train custom CNN
-        pass
+        from custom_cnn.custom_cnn import TrainCustomModel
+        print("Training custom CNN model...")
+        t = TrainCustomModel(args.folder, "custom_cnn.pt")
+        t.train()
+        exit(0)
 
     image_similarity = ImageSimilarity(
         model_name=args.model,
