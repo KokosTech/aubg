@@ -11,7 +11,7 @@ from models.model_abc import ModelABC
 
 
 class CustomCNN(ModelABC):
-    threshold = 0.90
+    threshold = 0.95
 
     def __init__(self, model_file):
         if not Path(model_file).exists():
