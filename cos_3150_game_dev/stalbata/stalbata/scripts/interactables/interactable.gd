@@ -19,6 +19,9 @@ func disable() -> void:
 	_player_in = false
 	prompt.visible = false
 	set_deferred("monitoring", false)
+	
+func get_lines() -> Array[String]:
+	return lines 
 
 func _on_enter(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -40,7 +43,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _player_in and event.is_action_pressed("interact") and not Dialogue.is_dialogue_active:
 		get_viewport().set_input_as_handled()
 		interacted.emit()
-		if not lines.is_empty():
-			Dialogue.start_dialogue(lines)
+		var to_say := get_lines()
+		if not to_say.is_empty():
+			Dialogue.start_dialogue(to_say)
 		if one_shot:
 			disable()

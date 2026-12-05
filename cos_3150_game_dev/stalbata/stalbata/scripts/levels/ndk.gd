@@ -35,7 +35,6 @@ func _on_plain_flag(flag_name: String) -> void:
 	Dialogue.start_dialogue(lines)
 	
 func _on_note_flag(flag_name: String) -> void:
-	print("HASSS NOTEEE")
 	_on_plain_flag(flag_name)
 	await _wait_for_dialogue()
 	GameState.has_note = true
@@ -45,9 +44,10 @@ func _on_note_flag(flag_name: String) -> void:
 func _on_taxi(taxi) -> void:
 	if not taxi.is_contact or not GameState.has_note:
 		return
-	taxi.disable()
 	Dialogue.start_dialogue(TAXI_LINES)
 	await _wait_for_dialogue()
+	taxi.disable()
+
 	for p in get_tree().get_nodes_in_group("player"):
 		p.can_move = false
 	SceneManager.change_scene("parliament_front", next_title)
