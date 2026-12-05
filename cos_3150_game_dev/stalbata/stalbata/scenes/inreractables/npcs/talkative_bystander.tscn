@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://di12lh5ec1mbm"]
+
+[ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="1_uwpcv"]
+[ext_resource type="Script" uid="uid://ddi0q5k18vm30" path="res://scripts/interactables/talkative_bystander.gd" id="2_7euu1"]
+
+[node name="Bystander" unique_id=1865664763 instance=ExtResource("1_uwpcv")]
+script = ExtResource("2_7euu1")
+char_texture = null
+flip_h = false
+
+[node name="Prompt" parent="." index="1" unique_id=861315064]
+visible = false
+position = Vector2(-21, -20)
+
+[node name="Sprite" type="Sprite2D" parent="." index="2" unique_id=2075357095]

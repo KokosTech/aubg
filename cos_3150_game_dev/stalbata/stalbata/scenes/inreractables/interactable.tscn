@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cjswj1gscilsy"]
+
+[ext_resource type="Script" uid="uid://dov76m2h3eexq" path="res://scripts/interactables/interactable.gd" id="1_pj3vo"]
+[ext_resource type="Texture2D" uid="uid://c776xed1e5c4" path="res://assets/ui/space_key.png" id="2_gful0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feu1e"]
+size = Vector2(52, 50)
+
+[node name="interactable" type="Area2D" unique_id=1865664763]
+script = ExtResource("1_pj3vo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767417241]
+position = Vector2(-21, 0)
+shape = SubResource("RectangleShape2D_feu1e")
+
+[node name="Prompt" type="Sprite2D" parent="." unique_id=861315064]
+position = Vector2(-21, -21)
+texture = ExtResource("2_gful0")

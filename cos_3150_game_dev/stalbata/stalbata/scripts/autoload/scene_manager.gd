@@ -31,7 +31,10 @@ func change_scene(path: String, title_text := "") -> void:
 		title.visible = true
 		await get_tree().create_timer(1.5).timeout
 		title.visible = false
-	get_tree().change_scene_to_file(SCENES[path])
+	if path.begins_with("uid://") or path.ends_with("*tscm"):
+		get_tree().change_scene_to_file(path)
+	else:
+		get_tree().change_scene_to_file(SCENES[path])
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.4).finished

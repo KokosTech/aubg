@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c5om5xlw5csp6"]
+
+[ext_resource type="Script" uid="uid://brx1p8am0qixu" path="res://scripts/interactables/level_finish.gd" id="1_v5ber"]
+[ext_resource type="Texture2D" uid="uid://cnk3cf4wgytp0" path="res://assets/ui/space_key_levelpng.png" id="2_v5ber"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
+size = Vector2(52, 50)
+
+[node name="LevelFinish" type="Area2D" unique_id=1052556963]
+light_mask = 2
+visibility_layer = 4
+script = ExtResource("1_v5ber")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1808343947]
+position = Vector2(-21, 0)
+shape = SubResource("RectangleShape2D_6so8p")
+
+[node name="Prompt" type="Sprite2D" parent="." unique_id=230645629]
+position = Vector2(-21, -21)
+texture = ExtResource("2_v5ber")

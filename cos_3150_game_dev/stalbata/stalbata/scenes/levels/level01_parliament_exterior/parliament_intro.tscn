@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dq678ul3vhrcn" path="res://scripts/levels/ndk.gd" id="1_exe0b"]
 [ext_resource type="Texture2D" uid="uid://cxplqe6gli5ok" path="res://assets/tilesets/yellow_pave.png" id="2_ekeuu"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="3_mog1s"]
+[ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="5_g8aqr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6so8p"]
 
@@ -43,6 +44,10 @@ shape = SubResource("RectangleShape2D_6so8p")
 position = Vector2(13, 164)
 
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=1145085900]
+
+[node name="LevelFinish" parent="LevelBounds" unique_id=1052556963 instance=ExtResource("5_g8aqr")]
+position = Vector2(329, 141)
+next_level = "uid://bqanvkynaotd7"
 
 [node name="Right Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1360812648]
 position = Vector2(330, 92)
