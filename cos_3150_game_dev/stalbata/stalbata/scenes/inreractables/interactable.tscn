@@ -7,6 +7,8 @@
 size = Vector2(52, 50)
 
 [node name="interactable" type="Area2D" unique_id=1865664763]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_pj3vo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767417241]
@@ -14,5 +16,6 @@ position = Vector2(-21, 0)
 shape = SubResource("RectangleShape2D_feu1e")
 
 [node name="Prompt" type="Sprite2D" parent="." unique_id=861315064]
+visible = false
 position = Vector2(-21, -21)
 texture = ExtResource("2_gful0")

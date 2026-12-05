@@ -14,6 +14,8 @@ font_size = 4
 font_color = Color(0, 0, 0, 1)
 
 [node name="Taxi" unique_id=1865664763 instance=ExtResource("1_tg3h4")]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("2_pc7yf")
 plate = "CB 0000 XX"
 is_contact = false
@@ -34,5 +36,5 @@ offset_left = -36.0
 offset_top = 18.0
 offset_right = 17.0
 offset_bottom = 41.0
-text = "XX 0000 XX"
+text = "CB 0000 XX"
 label_settings = SubResource("LabelSettings_6so8p")
