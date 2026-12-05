@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://0ola34wo6vhp" path="res://assets/tilesets/ac_unit_tile.png" id="4_13j8m"]
 [ext_resource type="Texture2D" uid="uid://bl26ndfbmyjm" path="res://assets/tilesets/wall_like.png" id="5_7gwg2"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="6_sweip"]
+[ext_resource type="Texture2D" uid="uid://cquhtixhktb4d" path="res://assets/tilesets/bin.png" id="6_wpgkk"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
 size = Vector2(576, 640)
@@ -28,7 +29,7 @@ sources/0 = SubResource("TileSetAtlasSource_13j8m")
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fsmvk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13j8m"]
-size = Vector2(576, 20)
+size = Vector2(576, 36)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7gwg2"]
 texture = ExtResource("4_13j8m")
@@ -51,7 +52,15 @@ texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 0:2/0 = 0
 1:2/0 = 0
-1:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w4hmt"]
+texture = ExtResource("6_wpgkk")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -16, 10, -16, 7, 16, -7.5, 16)
+0:0/0/physics_layer_0/polygon_0/one_way = true
 
 [sub_resource type="TileSet" id="TileSet_ndve2"]
 tile_size = Vector2i(32, 32)
@@ -62,6 +71,7 @@ physics_layer_1/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_7gwg2")
 sources/2 = SubResource("TileSetAtlasSource_sweip")
 sources/3 = SubResource("TileSetAtlasSource_wpgkk")
+sources/4 = SubResource("TileSetAtlasSource_w4hmt")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
 size = Vector2(20, 641)
@@ -90,24 +100,39 @@ physics_material_override = SubResource("PhysicsMaterial_fsmvk")
 [node name="Polygon2D" type="Polygon2D" parent="Environment/Ground" unique_id=419322124]
 texture_repeat = 2
 texture = ExtResource("2_ffqjp")
-texture_offset = Vector2(-0.19, 3.44)
+texture_offset = Vector2(-0.19, 3.67)
 texture_scale = Vector2(6.1, 6.1)
-polygon = PackedVector2Array(-166, 78, -166, 75, 410, 75, 410, 91, -166, 91)
+polygon = PackedVector2Array(-166, 78, -166, 59, 410, 59, 410, 91, -166, 91)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Ground" unique_id=960413001]
-position = Vector2(122, 85)
+position = Vector2(122, 77)
 shape = SubResource("RectangleShape2D_13j8m")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment" unique_id=902710081]
-tile_map_data = PackedByteArray("AAAFABMAAAAAAAAAAAAHAAsAAAAAAAAAAAAJAAoAAAAAAAAAAAAGAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAAAAsAAAAAAAAAAAADAAwAAgAAAAAAAAAEAAwAAgAAAAAAAAAFAAwAAgAAAAAAAAAGAAwAAgAAAAAAAAAHAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAALAAwAAgAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAgAAAAAAAAAAABEAAwABAAIAAAABABEAAwABAAIAAAACABEAAwABAAIAAAADABEAAwABAAIAAAAEABEAAwABAAIAAAAFABEAAwABAAIAAAAGABEAAwABAAIAAAAHABEAAwABAAIAAAAIABEAAwABAAIAAAAJABEAAwABAAIAAAAKABEAAwABAAIAAAALABEAAwABAAIAAAAMABEAAwABAAIAAAANABEAAwABAAIAAAAOABEAAwABAAIAAAAPABEAAwABAAIAAAAQABEAAwABAAIAAAARABEAAwABAAIAAAAFAAYAAgAAAAAAAAANAAYAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAgAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAgAAAAAAAAAFAAUAAgAAAAAAAAANAAUAAgAAAAAAAAAPAAQAAAAAAAAAAAAQAAIAAAAAAAAAAAAJAAUAAAAAAAAAAAABAAYAAAAAAAAAAAAPAAUAAAAAAAAAAAAHAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAJAAQAAAAAAAAAAAADAAQAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAFAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAwAAgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAHAAsAAAAAAAAAAAAJAAoAAAAAAAAAAAAGAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAAAAsAAAAAAAAAAAADAAwAAgAAAAAAAAAEAAwAAgAAAAAAAAAFAAwAAgAAAAAAAAAGAAwAAgAAAAAAAAAHAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAALAAwAAgAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAgAAAAAAAAALABEAAwABAAIAAAAMABEAAwABAAIAAAANABEAAwABAAIAAAAOABEAAwABAAIAAAAPABEAAwABAAIAAAAQABEAAwABAAIAAAARABEAAwABAAIAAAAFAAYAAgAAAAAAAAANAAYAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAgAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAgAAAAAAAAAFAAUAAgAAAAAAAAANAAUAAgAAAAAAAAAPAAQAAAAAAAAAAAAQAAIAAAAAAAAAAAAJAAUAAAAAAAAAAAABAAYAAAAAAAAAAAAPAAUAAAAAAAAAAAAHAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAJAAQAAAAAAAAAAAADAAQAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAFAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAwAAgAAAAAAAAARABIABAAAAAAAAAAFABIABAAAAAAAAAAKABIABAAAAAAAAAAKABEAAwABAAIAAAAJABEAAwABAAIAAAAIABEAAwABAAIAAAAHABEAAwABAAIAAAAGABEAAwABAAIAAAAFABEAAwABAAIAAAAEABEAAwABAAIAAAADABEAAwABAAIAAAACABEAAwABAAIAAAABABEAAwABAAIAAAAAABEAAwABAAIAAAA=")
 tile_set = SubResource("TileSet_ndve2")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
-[node name="interactable" parent="Environment" unique_id=1865664763 instance=ExtResource("6_sweip")]
+[node name="Sus" parent="Environment" unique_id=1865664763 instance=ExtResource("6_sweip")]
 position = Vector2(331, 39)
 one_shot = true
 lines = Array[String](["How tf did you get here?"])
+
+[node name="SusBin" parent="Environment" unique_id=614626101 instance=ExtResource("6_sweip")]
+position = Vector2(197, 584)
+one_shot = true
+lines = Array[String](["Suspicious looking bin..."])
+
+[node name="SusBin2" parent="Environment" unique_id=2075134527 instance=ExtResource("6_sweip")]
+position = Vector2(355, 583)
+one_shot = true
+lines = Array[String](["Maybe you should try something"])
+
+[node name="SusBin3" parent="Environment" unique_id=341574198 instance=ExtResource("6_sweip")]
+position = Vector2(578, 583)
+one_shot = true
+lines = Array[String](["You should be going somewhere (up)"])
 
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=1921672298]
 
@@ -120,4 +145,4 @@ position = Vector2(-10, 325.5)
 shape = SubResource("RectangleShape2D_ndve2")
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("1_yvtfc")]
-position = Vector2(366, 60)
+position = Vector2(24, 603)
