@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://drlxd75mox6ih" path="res://assets/objects/ndk/big_flag_pole.png" id="4_wm5h5"]
 [ext_resource type="PackedScene" uid="uid://di12lh5ec1mbm" path="res://scenes/inreractables/npcs/talkative_bystander.tscn" id="7_2p5w6"]
 [ext_resource type="Texture2D" uid="uid://cqxoryqai6xu7" path="res://assets/npcs/ndk/cheng.png" id="8_7oc2a"]
+[ext_resource type="PackedScene" uid="uid://h7stovervo3e" path="res://scenes/inreractables/taxi.tscn" id="8_mln7k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3hof7"]
 size = Vector2(21, 50)
@@ -118,7 +119,7 @@ position = Vector2(-10, 92)
 shape = SubResource("RectangleShape2D_jdcra")
 
 [node name="LevelFinish" parent="LevelBounds" unique_id=1052556963 instance=ExtResource("4_i3p6x")]
-position = Vector2(1692, 95)
+position = Vector2(1888, 94)
 next_level = "uid://di1r57a2vgd4k"
 next_level_text = "Bla Bla Bla"
 
@@ -129,6 +130,23 @@ one_shot = true
 lines = Array[String](["Looking for the flag poles? Go right ahead!"])
 
 [node name="CabStation" type="Node2D" parent="." unique_id=496550653]
+
+[node name="Taxi1" parent="CabStation" unique_id=1158674556 instance=ExtResource("8_mln7k")]
+position = Vector2(1434, 93)
+plate = "CB 4678 XX"
+
+[node name="Taxi2" parent="CabStation" unique_id=1652281182 instance=ExtResource("8_mln7k")]
+position = Vector2(1562, 93)
+plate = "CB 4867 HM"
+
+[node name="Taxi3" parent="CabStation" unique_id=1304430308 instance=ExtResource("8_mln7k")]
+position = Vector2(1682, 93)
+plate = "CB 4667 MH"
+is_contact = true
+
+[node name="Taxi4" parent="CabStation" unique_id=201360908 instance=ExtResource("8_mln7k")]
+position = Vector2(1807, 93)
+plate = "CA 6867 MH"
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_mpaap")]
 position = Vector2(12, 97)

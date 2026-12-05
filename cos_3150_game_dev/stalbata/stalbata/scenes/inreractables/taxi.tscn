@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://h7stovervo3e"]
+
+[ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="1_tg3h4"]
+[ext_resource type="Script" uid="uid://c00v5b4ighy1x" path="res://scripts/interactables/taxi.gd" id="2_pc7yf"]
+[ext_resource type="Texture2D" uid="uid://b1pqse6yjxpuc" path="res://assets/objects/taxi.png" id="3_vgfxe"]
+[ext_resource type="FontFile" uid="uid://cy686kuovpys0" path="res://assets/fonts/font.ttf" id="4_ffey4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgfxe"]
+size = Vector2(87, 54)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
+font = ExtResource("4_ffey4")
+font_size = 4
+font_color = Color(0, 0, 0, 1)
+
+[node name="Taxi" unique_id=1865664763 instance=ExtResource("1_tg3h4")]
+script = ExtResource("2_pc7yf")
+plate = "CB 0000 XX"
+is_contact = false
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=767417241]
+position = Vector2(-13.5, 2)
+shape = SubResource("RectangleShape2D_vgfxe")
+
+[node name="Prompt" parent="." index="1" unique_id=861315064]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="." index="2" unique_id=1114923440]
+position = Vector2(-14, 8)
+texture = ExtResource("3_vgfxe")
+
+[node name="PlateLabel" type="Label" parent="." index="3" unique_id=1978515867]
+offset_left = -36.0
+offset_top = 18.0
+offset_right = 17.0
+offset_bottom = 41.0
+text = "XX 0000 XX"
+label_settings = SubResource("LabelSettings_6so8p")
