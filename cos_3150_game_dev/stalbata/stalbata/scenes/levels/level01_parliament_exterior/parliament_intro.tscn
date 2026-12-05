@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dq678ul3vhrcn" path="res://scripts/levels/ndk.gd" id="1_exe0b"]
 [ext_resource type="Texture2D" uid="uid://cxplqe6gli5ok" path="res://assets/tilesets/yellow_pave.png" id="2_ekeuu"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="3_mog1s"]
+[ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="4_ysqi4"]
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="5_g8aqr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6so8p"]
@@ -40,6 +41,14 @@ polygon = PackedVector2Array(-166, 78, -166, 75, 154, 75, 154, 91, -166, 91)
 position = Vector2(-6, 85)
 shape = SubResource("RectangleShape2D_6so8p")
 
+[node name="interactable" parent="." unique_id=1865664763 instance=ExtResource("4_ysqi4")]
+position = Vector2(166, 139)
+lines = Array[String](["Front door's not gonna work for me", "I should try through the back"])
+
+[node name="Prompt" parent="interactable" index="1" unique_id=861315064]
+visible = false
+position = Vector2(-21, -22)
+
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("3_mog1s")]
 position = Vector2(13, 164)
 
@@ -56,3 +65,5 @@ shape = SubResource("RectangleShape2D_ndve2")
 [node name="Left Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1963109518]
 position = Vector2(-10, 92)
 shape = SubResource("RectangleShape2D_ndve2")
+
+[editable path="interactable"]

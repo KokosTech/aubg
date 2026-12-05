@@ -5,7 +5,7 @@ const SCENES := {
 	"intro": "res://scenes/intro.tscn",
 	#"ndk_subway": "res://scenes/levels/level00_ndk/subway.tscn",
 	"ndk": "res://scenes/levels/level00_ndk/ndk.tscn",
-	"parliament_front": "res://scenes/levels/level01_parliament_exterior/front.tscn",
+	"parliament_front": "res://scenes/levels/level01_parliament_exterior/parliament_intro.tscn",
 	#"parliament_wall": "res://scenes/levels/level01_parliament_exterior/parkour.tscn",
 	#"parliament_vents": "res://scenes/levels/level02_parliament_vent/vents.tscn",
 	#"parliament_basement": "res://scenes/levels/level03_parliament_basement/basement.tscn",

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dq678ul3vhrcn" path="res://scripts/levels/ndk.gd" id="1_i6w3f"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_mpaap"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="4_67v56"]
-[ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="4_i3p6x"]
 [ext_resource type="Texture2D" uid="uid://drlxd75mox6ih" path="res://assets/objects/ndk/big_flag_pole.png" id="4_wm5h5"]
 [ext_resource type="PackedScene" uid="uid://di12lh5ec1mbm" path="res://scenes/inreractables/npcs/talkative_bystander.tscn" id="7_2p5w6"]
 [ext_resource type="Texture2D" uid="uid://cqxoryqai6xu7" path="res://assets/npcs/ndk/cheng.png" id="8_7oc2a"]
@@ -33,8 +32,9 @@ size = Vector2(1055, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdcra"]
 size = Vector2(20, 184)
 
-[node name="NDK" type="Node2D" unique_id=953149273]
+[node name="NDK" type="Node2D" unique_id=953149273 node_paths=PackedStringArray("note_flag")]
 script = ExtResource("1_i6w3f")
+note_flag = NodePath("Environment/FlagPoleC")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1896452355]
 texture_filter = 1
@@ -117,11 +117,6 @@ shape = SubResource("RectangleShape2D_jdcra")
 [node name="Left Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1153158636]
 position = Vector2(-10, 92)
 shape = SubResource("RectangleShape2D_jdcra")
-
-[node name="LevelFinish" parent="LevelBounds" unique_id=1052556963 instance=ExtResource("4_i3p6x")]
-position = Vector2(1888, 94)
-next_level = "uid://di1r57a2vgd4k"
-next_level_text = "Bla Bla Bla"
 
 [node name="Bystander" parent="." unique_id=1065540481 instance=ExtResource("7_2p5w6")]
 position = Vector2(639, 97)

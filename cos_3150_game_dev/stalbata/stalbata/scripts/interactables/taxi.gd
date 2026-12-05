@@ -3,6 +3,7 @@ extends Interactable
 
 const WRONG_LINES: Array[String] = ["Driver: What are you talking about?"]
 
+
 @export var plate := "CB 0000 XX":
 	set(value):
 		plate = value
@@ -20,8 +21,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	add_to_group("taxis")
-	# Wrong taxis answer by themselves. The contact taxi is handled by ndk.gd.
-	if is_contact:
+
+	if is_contact and GameState.has_note:
 		lines.clear()
 	elif lines.is_empty():
 		lines.assign(WRONG_LINES)

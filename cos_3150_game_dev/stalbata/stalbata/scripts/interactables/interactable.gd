@@ -15,6 +15,11 @@ func _ready() -> void:
 	body_entered.connect(_on_enter)
 	body_exited.connect(_on_exit)
 
+func disable() -> void:
+	_player_in = false
+	prompt.visible = false
+	set_deferred("monitoring", false)
+
 func _on_enter(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		_player_in = true
@@ -38,6 +43,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not lines.is_empty():
 			Dialogue.start_dialogue(lines)
 		if one_shot:
-			_player_in = false
-			prompt.visible = false
-			set_deferred("monitoring", false)
+			disable()
