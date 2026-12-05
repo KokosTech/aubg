@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://2ihxjxtagavc"]
+
+[ext_resource type="Script" uid="uid://f6ode5rhwgm2" path="res://scripts/intro.gd" id="1_4bx60"]
+[ext_resource type="Texture2D" uid="uid://bm32l4enql6k0" path="res://assets/ui/phone.png" id="1_yjqpq"]
+[ext_resource type="FontFile" uid="uid://cy686kuovpys0" path="res://assets/fonts/font.ttf" id="2_4bx60"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
+font = ExtResource("2_4bx60")
+font_size = 6
+font_color = Color(1, 1, 1, 0.54509807)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i2l1n"]
+line_spacing = -0.42
+font = ExtResource("2_4bx60")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_ndve2"]
+font = ExtResource("2_4bx60")
+font_size = 10
+
+[node name="Intro" type="Control" unique_id=83016262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4bx60")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2135254665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.052428335, 0.07430189, 0.120866604, 1)
+
+[node name="Phone" type="TextureRect" parent="." unique_id=1408930651]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -37.0
+offset_right = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yjqpq")
+
+[node name="Screen" type="VBoxContainer" parent="Phone" unique_id=1437949290]
+custom_minimum_size = Vector2(46, 47)
+custom_maximum_size = Vector2(46, 47)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 54.0
+offset_right = 60.0
+offset_bottom = 101.0
+theme_override_constants/separation = 1
+
+[node name="From" type="Label" parent="Phone/Screen" unique_id=1878963413]
+layout_mode = 2
+text = "From: Bla Bla"
+label_settings = SubResource("LabelSettings_6so8p")
+uppercase = true
+
+[node name="Text" type="Label" parent="Phone/Screen" unique_id=435295578]
+layout_mode = 2
+size_flags_vertical = 3
+text = "The quick brown fox jumped over the lazy dog"
+label_settings = SubResource("LabelSettings_i2l1n")
+autowrap_mode = 2
+uppercase = true
+
+[node name="Hint" type="Label" parent="." unique_id=1203343128]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 160.0
+offset_right = 325.0
+offset_bottom = 183.0
+text = "Space"
+label_settings = SubResource("LabelSettings_ndve2")
+horizontal_alignment = 1
+vertical_alignment = 1

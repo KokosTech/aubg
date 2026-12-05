@@ -2,7 +2,7 @@ extends CanvasLayer
 
 const SCENES := {
 	"title": "res://scenes/ui/title.tscn",
-	#"intro": "res://scenes/ui/intro.tscn",
+	"intro": "res://scenes/intro.tscn",
 	#"ndk_subway": "res://scenes/levels/level00_ndk/subway.tscn",
 	"ndk": "res://scenes/levels/level00_ndk/ndk.tscn",
 	"parliament_front": "res://scenes/levels/level01_parliament_exterior/front.tscn",
