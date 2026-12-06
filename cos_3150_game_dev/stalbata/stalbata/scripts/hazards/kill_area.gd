@@ -5,7 +5,8 @@ extends Area2D
 func _ready() -> void:
 	body_entered.connect(_on_body)
 
+
 func _on_body(body: Node2D) -> void:
 	if body is Player:
-		body.set_physics_process(false)   # freeze the player during the fade
+		body.set_physics_process(false)
 		SceneManager.reset_level()

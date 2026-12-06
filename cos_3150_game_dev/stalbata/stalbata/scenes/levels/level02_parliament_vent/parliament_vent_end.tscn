@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bo11hctmshpjh" path="res://scripts/levels/parliament_vent_end.gd" id="1_824a3"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_q3nb6"]
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="3_824a3"]
-[ext_resource type="Script" uid="uid://bjyuf0h55eu82" path="res://scenes/levels/level02_parliament_vent/kill_area.gd" id="5_5ji5h"]
+[ext_resource type="Script" uid="uid://bjyuf0h55eu82" path="res://scripts/hazards/kill_area.gd" id="5_5ji5h"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="6_4uwkj"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]

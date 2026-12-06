@@ -7,7 +7,7 @@ extends Node2D
 @onready var background: Sprite2D = $Background
 
 
-var STRANGER_DIALOGUE = ["Stranger from NDK: Stop right there, criminal scum!"]
+var STRANGER_DIALOGUE: Array[String] = ["Stranger from NDK: Stop right there, criminal scum!"]
 var NEXT_SCENE = "to_be_continued"
 
 

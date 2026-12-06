@@ -7,25 +7,32 @@ class_name Climbable
 		texture = v
 		if is_node_ready():
 			_apply()
+			
 @export var length := 64.0:
 	set(v):
 		length = v
 		if is_node_ready():
 			_apply()
+			
 @export var width := 0.0:
 	set(v):
 		width = v
 		if is_node_ready():
 			_apply()
+			
 @export var hitbox_width := 8.0:
 	set(v):
 		hitbox_width = v
 		if is_node_ready():
 			_apply()
+			
+			
 @export var speed_multiplier: float = 1.0
+
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
+
 
 func _ready() -> void:
 	_apply()
@@ -33,21 +40,25 @@ func _ready() -> void:
 		return
 	body_entered.connect(_on_enter)
 	body_exited.connect(_on_exit)
+	
+	
 func _on_enter(body: Node2D) -> void:
 	if body is Player:
 		body.climb_zones += 1
 		body.climb_speed_mult = speed_multiplier
+
 
 func _on_exit(body: Node2D) -> void:
 	if body is Player:
 		body.climb_zones -= 1
 		body.climb_speed_mult = 1.0
 
+
 # The node's origin is the TOP CENTER; the climbable extends downward from it.
 func _apply() -> void:
 	var tex_w := texture.get_size().x if texture else 8.0
 	var draw_w := width if width > 0.0 else tex_w
-	var hit_w := hitbox_width if hitbox_width > 0.0 else draw_w   # 0 = same as the picture
+	var hit_w := hitbox_width if hitbox_width > 0.0 else draw_w
 
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(hit_w, length)
@@ -57,6 +68,7 @@ func _apply() -> void:
 	if texture == null:
 		sprite.texture = null
 		return
+		
 	sprite.texture = texture
 	sprite.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	sprite.centered = false
