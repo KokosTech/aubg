@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cw50tmhnc62ge" path="res://assets/objects/sofa.png" id="2_7pr7i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m8m5q"]
-size = Vector2(64, 29)
+size = Vector2(52, 29)
 
 [node name="SofaCover" unique_id=510896996 instance=ExtResource("1_22fs1")]
 

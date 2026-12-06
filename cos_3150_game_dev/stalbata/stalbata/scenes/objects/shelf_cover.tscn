@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://f1b0k0e16f5p"]
+
+[ext_resource type="PackedScene" uid="uid://ccdamstkfnpo8" path="res://scenes/objects/cover.tscn" id="1_2thv7"]
+[ext_resource type="Texture2D" uid="uid://cewkkoktnstif" path="res://assets/objects/shelf.png" id="2_bys4j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmapj"]
+size = Vector2(49, 32)
+
+[node name="ShelfCover" unique_id=510896996 instance=ExtResource("1_2thv7")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1165212467]
+texture = ExtResource("2_bys4j")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1916888574]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_pmapj")
