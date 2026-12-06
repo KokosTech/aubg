@@ -41,9 +41,8 @@ func _on_body_exited(body: Node2D):
 		
 func _wait_for_dialogue() -> void:
 	await get_tree().process_frame
-	while Dialogue.is_dialogue_active:
-		if get_tree():
-			await get_tree().process_frame
+	while is_inside_tree() and Dialogue.is_dialogue_active:
+		await get_tree().process_frame
 
 
 func _unhandled_input(event):
@@ -55,6 +54,8 @@ func _unhandled_input(event):
 			Dialogue.start_dialogue(to_say)
 		
 		await _wait_for_dialogue()
+		if not is_inside_tree():
+			return
 		finish_level()
 
 
