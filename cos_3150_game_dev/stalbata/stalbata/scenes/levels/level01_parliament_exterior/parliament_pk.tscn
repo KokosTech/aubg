@@ -138,17 +138,17 @@ lines = Array[String](["Suspicious looking bin..."])
 [node name="SusBin2" parent="Environment" unique_id=2075134527 instance=ExtResource("6_sweip")]
 position = Vector2(355, 583)
 one_shot = true
-lines = Array[String](["Maybe you should try something"])
+lines = Array[String](["Maybe you should try something..."])
 
 [node name="SusBin3" parent="Environment" unique_id=341574198 instance=ExtResource("6_sweip")]
 position = Vector2(578, 583)
 one_shot = true
-lines = Array[String](["You should be going somewhere (up)"])
+lines = Array[String](["You should be going somewhere (up)..."])
 
 [node name="LevelFinish" parent="Environment" unique_id=1052556963 instance=ExtResource("8_miw5d")]
 next_level = "uid://btl6m6uvedc1s"
 next_level_text = "Parliament Vents, 12:30"
-lines = Array[String](["Let's hope it doesn't blow me away"])
+lines = Array[String](["Let's hope it doesn't blow me away!"])
 
 [node name="CollisionShape2D" parent="Environment/LevelFinish" index="0" unique_id=1808343947]
 position = Vector2(8.75, 39.5)
@@ -166,11 +166,13 @@ texture = ExtResource("8_w4hmt")
 position = Vector2(14, 384)
 texture = ExtResource("11_a6bk2")
 length = 160.0
+speed_multiplier = 1.0
 
 [node name="Pipe02" parent="Environment" unique_id=1201841291 instance=ExtResource("10_qerqe")]
 position = Vector2(558, 112)
 texture = ExtResource("11_a6bk2")
 length = 160.0
+speed_multiplier = 1.0
 
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=1921672298]
 

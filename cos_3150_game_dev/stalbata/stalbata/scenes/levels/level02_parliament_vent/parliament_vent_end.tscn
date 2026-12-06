@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bo11hctmshpjh" path="res://scripts/levels/parliament_vent_end.gd" id="1_824a3"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_q3nb6"]
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="3_824a3"]
+[ext_resource type="Script" uid="uid://bjyuf0h55eu82" path="res://scenes/levels/level02_parliament_vent/kill_area.gd" id="5_5ji5h"]
+[ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="6_4uwkj"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
 size = Vector2(320, 180)
@@ -83,11 +85,14 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_ed8je")
 
-[sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
-font_color = Color(0.06262199, 0.06262199, 0.06262199, 1)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
-size = Vector2(398, 20)
+size = Vector2(127, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmoqu"]
+size = Vector2(37, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndve2"]
+size = Vector2(20, 92)
 
 [node name="ParliamentVentEnd" type="Node2D" unique_id=978602124]
 script = ExtResource("1_824a3")
@@ -96,11 +101,20 @@ script = ExtResource("1_824a3")
 texture = SubResource("PlaceholderTexture2D_6so8p")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1920479578]
-tile_map_data = PackedByteArray("AAD7/wIAAAABAAMAAAD8/wIAAAABAAMAAAD9/wIAAAABAAMAAAD+/wIAAAABAAMAAAD//wIAAAABAAMAAAAAAAIAAAABAAMAAAD8/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAD7/wEAAAAAAAMAAAD7/wAAAAAAAAMAAAD8/wAAAAAAAAMAAAD9/wAAAAAAAAMAAAD+/wAAAAAAAAMAAAD+/wEAAAAAAAMAAAD//wEAAAAAAAMAAAD//wAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAMAAAD7////AAABAAMAAAD7//7/AAABAAMAAAD7//3/AAABAAMAAAD8//3/AAABAAMAAAD9//3/AAABAAMAAAD+//3/AAABAAMAAAD///3/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAABAAMAAAADAP3/AAABAAMAAAAEAP3/AAABAAMAAAAEAP7/AAABAAMAAAAEAP//AAABAAMAAAAEAAAAAAABAAMAAAAEAAEAAAABAAMAAAAEAAIAAAABAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAADAAAAAAAAAAMAAAACAAAAAAAAAAMAAAABAAAAAAAAAAMAAAABAP//AAAAAAMAAAABAP7/AAAAAAMAAAACAP7/AAAAAAMAAAACAP//AAAAAAMAAAADAP//AAAAAAMAAAADAP7/AAAAAAMAAAAAAP7/AAAAAAMAAAAAAP//AAAAAAMAAAD/////AAAAAAMAAAD///7/AAAAAAMAAAD+//7/AAAAAAMAAAD+////AAAAAAMAAAD9//7/AAAAAAMAAAD9////AAAAAAMAAAD8////AAAAAAMAAAD8//7/AAAAAAMAAAABAAIAAAACAAMAAAACAAIAAAACAAMAAAADAAIAAAACAAMAAAA=")
+tile_map_data = PackedByteArray("AAD7/wIAAAABAAMAAAD8/wIAAAABAAMAAAD9/wIAAAABAAMAAAD+/wIAAAABAAMAAAD//wIAAAABAAMAAAAAAAIAAAABAAMAAAD8/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAD7/wEAAAAAAAMAAAD7/wAAAAAAAAMAAAD8/wAAAAAAAAMAAAD9/wAAAAAAAAMAAAD+/wAAAAAAAAMAAAD+/wEAAAAAAAMAAAD//wEAAAAAAAMAAAD//wAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAMAAAD7////AAABAAMAAAD7//7/AAABAAMAAAD7//3/AAABAAMAAAD8//3/AAABAAMAAAD9//3/AAABAAMAAAD+//3/AAABAAMAAAD///3/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAABAAMAAAADAP3/AAABAAMAAAAEAP3/AAABAAMAAAAEAP7/AAABAAMAAAAEAP//AAABAAMAAAAEAAAAAAABAAMAAAAEAAEAAAABAAMAAAAEAAIAAAABAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAADAAAAAAAAAAMAAAACAAAAAAAAAAMAAAABAAAAAAAAAAMAAAABAP//AAAAAAMAAAABAP7/AAAAAAMAAAACAP7/AAAAAAMAAAACAP//AAAAAAMAAAADAP//AAAAAAMAAAADAP7/AAAAAAMAAAAAAP7/AAAAAAMAAAAAAP//AAAAAAMAAAD/////AAAAAAMAAAD///7/AAAAAAMAAAD+//7/AAAAAAMAAAD+////AAAAAAMAAAD9//7/AAAAAAMAAAD9////AAAAAAMAAAD8////AAAAAAMAAAD8//7/AAAAAAMAAAABAAIAAAACAAMAAAACAAIAAAACAAMAAAADAAIAAAACAAMAAAAAAAMAAAABAAMAAAAAAAQAAAABAAMAAAAEAAQAAAABAAMAAAAEAAMAAAABAAMAAAAAAAUAAAABAAMAAAAAAAYAAAABAAMAAAAAAAcAAAABAAMAAAABAAcAAAABAAMAAAACAAcAAAABAAMAAAADAAcAAAABAAMAAAAEAAcAAAABAAMAAAAEAAYAAAABAAMAAAAEAAUAAAABAAMAAAABAAMAAAACAAMAAAACAAMAAAACAAMAAAACAAQAAAACAAMAAAADAAQAAAACAAMAAAADAAMAAAACAAMAAAADAAUAAAACAAMAAAACAAUAAAACAAMAAAABAAUAAAACAAMAAAABAAQAAAACAAMAAAABAAYAAAACAAMAAAACAAYAAAACAAMAAAADAAYAAAACAAMAAAA=")
 tile_set = SubResource("TileSet_6so8p")
 
+[node name="KillArea" type="Area2D" parent="." unique_id=1921672147]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("5_5ji5h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillArea" unique_id=1297921745]
+position = Vector2(81, 200)
+shape = SubResource("RectangleShape2D_6so8p")
+
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_q3nb6")]
-position = Vector2(-144, 64)
+position = Vector2(-122, 64)
 
 [node name="LevelFinish" parent="." unique_id=1052556963 instance=ExtResource("3_824a3")]
 position = Vector2(27, 41)
@@ -108,18 +122,22 @@ next_level = "uid://bx3cwjjo0clqg"
 next_level_text = "Deep in Parliament, ??:??"
 lines = Array[String](["I guess I got no choice but to jump", "Here goes nothing..."])
 
-[node name="Label" type="Label" parent="." unique_id=1103264933]
-offset_left = 57.0
-offset_top = 69.0
-offset_right = 102.0
-offset_bottom = 92.0
-text = "death"
-label_settings = SubResource("LabelSettings_6so8p")
+[node name="interactable" parent="." unique_id=1865664763 instance=ExtResource("6_4uwkj")]
+position = Vector2(-128, 41)
+one_shot = true
+lines = Array[String](["I can't go back now..."])
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1921672147]
-collision_layer = 8
-collision_mask = 0
+[node name="CollisionShape2D" parent="interactable" index="0" unique_id=767417241]
+position = Vector2(-28.5, 0)
+shape = SubResource("RectangleShape2D_wmoqu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1297921745]
-position = Vector2(88, 373)
-shape = SubResource("RectangleShape2D_6so8p")
+[node name="Prompt" parent="interactable" index="1" unique_id=861315064]
+position = Vector2(-21, -22)
+
+[node name="LevelBounds" type="StaticBody2D" parent="." unique_id=595929667]
+
+[node name="EntranceWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1638883478]
+position = Vector2(-170, 38)
+shape = SubResource("RectangleShape2D_ndve2")
+
+[editable path="interactable"]

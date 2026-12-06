@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dfh1165i0l7wo"]
+
+[ext_resource type="Script" uid="uid://cjyvh8fn2edgf" path="res://scripts/interactables/air_vent.gd" id="1_d2cb8"]
+[ext_resource type="Texture2D" uid="uid://ng7ny0uuovir" path="res://assets/objects/air_ven.png" id="1_ihg88"]
+[ext_resource type="Texture2D" uid="uid://dw0dygppvfse8" path="res://assets/objects/air_vent.png" id="3_uht87"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6so8p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ihg88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_uht87")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
+size = Vector2(32, 31)
+
+[node name="AirVent" type="Area2D" unique_id=1545056464]
+script = ExtResource("1_d2cb8")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1555449869]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_6so8p")
+autoplay = "default"
+frame_progress = 0.6499321
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=996355526]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_6so8p")

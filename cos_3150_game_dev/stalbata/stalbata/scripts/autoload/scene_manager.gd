@@ -31,7 +31,7 @@ func change_scene(path: String, title_text := "") -> void:
 		title.visible = true
 		await get_tree().create_timer(1.5).timeout
 		title.visible = false
-	if path.begins_with("uid://") or path.ends_with("*tscm"):
+	if path.begins_with("uid://") or path.ends_with("*tscm") or path.begins_with("res://"):
 		get_tree().change_scene_to_file(path)
 	else:
 		get_tree().change_scene_to_file(SCENES[path])
@@ -41,4 +41,6 @@ func change_scene(path: String, title_text := "") -> void:
 	busy = false
 
 func reset_level() -> void:
+	print("RESET")
+	print_tree_pretty()
 	change_scene(get_tree().current_scene.scene_file_path)
