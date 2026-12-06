@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ccdamstkfnpo8"]
+
+[ext_resource type="Script" uid="uid://b8whnypxxx33u" path="res://scripts/objects/cover.gd" id="1_1k4i4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
+
+[node name="Cover" type="Area2D" unique_id=510896996]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_1k4i4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1165212467]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1916888574]
+shape = SubResource("RectangleShape2D_6so8p")

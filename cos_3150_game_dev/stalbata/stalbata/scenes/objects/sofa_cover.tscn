@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1g5gxukb5cj0"]
+
+[ext_resource type="PackedScene" uid="uid://ccdamstkfnpo8" path="res://scenes/objects/cover.tscn" id="1_22fs1"]
+[ext_resource type="Texture2D" uid="uid://cw50tmhnc62ge" path="res://assets/objects/sofa.png" id="2_7pr7i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8m5q"]
+size = Vector2(64, 29)
+
+[node name="SofaCover" unique_id=510896996 instance=ExtResource("1_22fs1")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1165212467]
+texture = ExtResource("2_7pr7i")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1916888574]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_m8m5q")

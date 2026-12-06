@@ -14,6 +14,8 @@ var climb_zones := 0
 var climbing := false
 var climb_speed_mult := 1.0
 
+var hiding_zones := 0
+
 
 func _physics_process(delta: float) -> void:	
 	# Ladders and pipes: W or S grabs, A or D lets go
