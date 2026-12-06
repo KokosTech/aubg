@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var speed: float = 100.0
 @export var jump_velocity: float = -220.0
-@export var jump_strength: float = 1.2
+@export var jump_strength: float = 1.3
 
 @onready var sprite = $Sprite2D
 
@@ -33,6 +33,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
+	if Input.is_action_just_released("jump") and velocity.y < 0.0 and not climbing:
+		velocity.y *= 0.5
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity * jump_strength
 

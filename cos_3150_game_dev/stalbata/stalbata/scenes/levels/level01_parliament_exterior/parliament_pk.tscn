@@ -183,6 +183,6 @@ position = Vector2(-10, 325.5)
 shape = SubResource("RectangleShape2D_ndve2")
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("1_yvtfc")]
-position = Vector2(46, 542)
+position = Vector2(14, 609)
 
 [editable path="Environment/LevelFinish"]
