@@ -81,7 +81,7 @@ size = Vector2(20, 753)
 size = Vector2(20, 741)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ndve2"]
-size = Vector2(656, 20)
+size = Vector2(687, 20)
 
 [node name="ParliamentVent" type="Node2D" unique_id=1974422671]
 script = ExtResource("1_itpke")
@@ -156,12 +156,12 @@ position = Vector2(468, -249)
 next_level = "uid://bs5ewnlq41ndc"
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_o3nt4")]
-position = Vector2(-43, 222)
+position = Vector2(-137, 384)
 
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=2031290967]
 
 [node name="LeftWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1316986213]
-position = Vector2(-170, 59.5)
+position = Vector2(-202, 27)
 shape = SubResource("RectangleShape2D_6so8p")
 
 [node name="RightWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1394700941]
@@ -169,7 +169,7 @@ position = Vector2(491, 51.5)
 shape = SubResource("RectangleShape2D_eoywc")
 
 [node name="Bottom" type="CollisionShape2D" parent="LevelBounds" unique_id=479883036]
-position = Vector2(162, 394)
+position = Vector2(146.5, 394)
 shape = SubResource("RectangleShape2D_ndve2")
 
 [node name="Top" type="CollisionShape2D" parent="LevelBounds" unique_id=164324751]

@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://bs5ewnlq41ndc"]
 
-[ext_resource type="Texture2D" uid="uid://c4qaugoopj1ay" path="res://assets/tilesets/vent_tileset.png" id="1_8so62"]
 [ext_resource type="Script" uid="uid://bo11hctmshpjh" path="res://scripts/levels/parliament_vent_end.gd" id="1_824a3"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_q3nb6"]
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="3_824a3"]
@@ -10,74 +9,29 @@
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
 size = Vector2(320, 180)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ji5h"]
+load_path = "res://.godot/imported/vent_tileset.png-68793556e20c921d0c8dc3fb505a76a8.ctex"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ed8je"]
-texture = ExtResource("1_8so62")
+texture = SubResource("CompressedTexture2D_5ji5h")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
 3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
 0:2/0 = 0
 1:2/0 = 0
 2:2/0 = 0
 3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
 0:3/0 = 0
 1:3/0 = 0
 1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:3/0 = 0
 3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-5:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-3:5/0 = 0
-4:5/0 = 0
-5:5/0 = 0
-6:5/0 = 0
-7:5/0 = 0
-0:6/0 = 0
-1:6/0 = 0
-2:6/0 = 0
-3:6/0 = 0
-4:6/0 = 0
-5:6/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-0:7/0 = 0
-1:7/0 = 0
-2:7/0 = 0
-3:7/0 = 0
-4:7/0 = 0
-5:7/0 = 0
-6:7/0 = 0
-7:7/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_6so8p"]
 tile_size = Vector2i(32, 32)

@@ -16,9 +16,6 @@ extends Area2D
 
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
 
-var active := true
-var _t := 0.0
-
 # The node's origin is the bottom center: put it on top of the ground.
 func _ready() -> void:
 	collision_layer = 0
