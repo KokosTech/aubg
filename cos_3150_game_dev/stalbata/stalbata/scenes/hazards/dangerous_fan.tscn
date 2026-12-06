@@ -1,6 +1,36 @@
 [gd_scene format=3 uid="uid://b8ce2bk45jb11"]
 
 [ext_resource type="Script" uid="uid://nw0ooonj56ek" path="res://scripts/hazards/dangerous_fan.gd" id="1_xmqm5"]
+[ext_resource type="Texture2D" uid="uid://cvf00js3cg3a8" path="res://assets/objects/dangerous_fan/default_dangerous_fan.png" id="2_gpbp4"]
+[ext_resource type="Texture2D" uid="uid://csyyctsumnd68" path="res://assets/objects/dangerous_fan/dangerous_fan2.png" id="3_2xmnb"]
+[ext_resource type="Texture2D" uid="uid://nqxiikrpnt6a" path="res://assets/objects/dangerous_fan/dangerous_fan3.png" id="4_mpjw0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6so8p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gpbp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2xmnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mpjw0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6so8p"]
+radius = 30.0
 
 [node name="DangerousFan" type="Area2D" unique_id=879580683]
 script = ExtResource("1_xmqm5")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1895251078]
+sprite_frames = SubResource("SpriteFrames_6so8p")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1519631837]
+shape = SubResource("CircleShape2D_6so8p")
