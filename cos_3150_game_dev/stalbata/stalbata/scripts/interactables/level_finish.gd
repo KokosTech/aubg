@@ -44,12 +44,9 @@ func _unhandled_input(event):
 		
 		var to_say := get_lines()
 		if not to_say.is_empty():
-			print("something to say")
 			Dialogue.start_dialogue(to_say)
 		
-		print("AAAA")
 		await _wait_for_dialogue()
-		print("BBBBB")
 		finish_level()
 
 

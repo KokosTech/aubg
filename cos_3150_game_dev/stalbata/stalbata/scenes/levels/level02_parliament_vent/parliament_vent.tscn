@@ -120,6 +120,7 @@ speed_multiplier = 0.1
 [node name="SpiderWeb02" parent="PlatformTiles" unique_id=1058440302 instance=ExtResource("3_stkpm")]
 position = Vector2(-48, -224)
 texture = ExtResource("5_i86l0")
+length = 32.0
 hitbox_width = 32.0
 speed_multiplier = 0.1
 
@@ -154,6 +155,8 @@ height = 64.0
 [node name="LevelFinish" parent="." unique_id=1052556963 instance=ExtResource("3_eq506")]
 position = Vector2(468, -249)
 next_level = "uid://bs5ewnlq41ndc"
+next_level_text = ""
+lines = Array[String]([])
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_o3nt4")]
 position = Vector2(-137, 384)

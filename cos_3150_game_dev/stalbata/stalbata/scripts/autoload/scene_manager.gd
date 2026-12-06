@@ -41,6 +41,4 @@ func change_scene(path: String, title_text := "") -> void:
 	busy = false
 
 func reset_level() -> void:
-	print("RESET")
-	print_tree_pretty()
 	change_scene(get_tree().current_scene.scene_file_path)
