@@ -8,8 +8,26 @@ extends CharacterBody2D
 
 var gravity: float = 600.0
 
+const CLIMB_SPEED := 60.0
+var climb_zones := 0
+var climbing := false
+
 
 func _physics_process(delta: float) -> void:	
+	# Ladders and pipes: W or S grabs, A or D lets go
+	var vert := Input.get_axis("jump", "move_down")
+	var sideways := Input.get_axis("move_right", "move_left")
+	if climb_zones > 0 and not climbing and vert != 0.0 and sideways == 0.0:
+		climbing = true
+	if climbing and (climb_zones == 0 or sideways != 0.0):
+		climbing = false
+		if climb_zones == 0 and vert < 0.0:
+			velocity.y = jump_velocity * jump_strength
+	if climbing:
+		velocity = Vector2(0.0, vert * CLIMB_SPEED)
+		move_and_slide()
+		return
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

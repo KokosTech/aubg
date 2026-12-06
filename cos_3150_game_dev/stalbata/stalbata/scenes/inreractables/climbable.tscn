@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjbdcnmhlesge"]
+
+[ext_resource type="Script" uid="uid://cc25llqpf8ow6" path="res://scripts/interactables/climbable.gd" id="1_g6wb2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5eeeb"]
+
+[node name="Climbable" type="Area2D" unique_id=1925118509]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_g6wb2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2107746822]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=997656850]
+shape = SubResource("RectangleShape2D_5eeeb")

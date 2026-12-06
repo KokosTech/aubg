@@ -104,6 +104,9 @@ position = Vector2(-144, 64)
 
 [node name="LevelFinish" parent="." unique_id=1052556963 instance=ExtResource("3_824a3")]
 position = Vector2(27, 41)
+next_level = "uid://bx3cwjjo0clqg"
+next_level_text = "Deep in Parliament, ??:??"
+lines = Array[String](["I guess I got no choice but to jump", "Here goes nothing..."])
 
 [node name="Label" type="Label" parent="." unique_id=1103264933]
 offset_left = 57.0
