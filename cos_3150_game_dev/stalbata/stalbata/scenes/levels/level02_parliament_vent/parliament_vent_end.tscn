@@ -1,0 +1,122 @@
+[gd_scene format=4 uid="uid://bs5ewnlq41ndc"]
+
+[ext_resource type="Texture2D" uid="uid://c4qaugoopj1ay" path="res://assets/tilesets/vent_tileset.png" id="1_8so62"]
+[ext_resource type="Script" uid="uid://bo11hctmshpjh" path="res://scripts/levels/parliament_vent_end.gd" id="1_824a3"]
+[ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="2_q3nb6"]
+[ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="3_824a3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
+size = Vector2(320, 180)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ed8je"]
+texture = ExtResource("1_8so62")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6so8p"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_ed8je")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
+font_color = Color(0.06262199, 0.06262199, 0.06262199, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
+size = Vector2(398, 20)
+
+[node name="ParliamentVentEnd" type="Node2D" unique_id=978602124]
+script = ExtResource("1_824a3")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1921425554]
+texture = SubResource("PlaceholderTexture2D_6so8p")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1920479578]
+tile_map_data = PackedByteArray("AAD7/wIAAAABAAMAAAD8/wIAAAABAAMAAAD9/wIAAAABAAMAAAD+/wIAAAABAAMAAAD//wIAAAABAAMAAAAAAAIAAAABAAMAAAD8/wEAAAAAAAMAAAD9/wEAAAAAAAMAAAD7/wEAAAAAAAMAAAD7/wAAAAAAAAMAAAD8/wAAAAAAAAMAAAD9/wAAAAAAAAMAAAD+/wAAAAAAAAMAAAD+/wEAAAAAAAMAAAD//wEAAAAAAAMAAAD//wAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAEAAAAAAAMAAAD7////AAABAAMAAAD7//7/AAABAAMAAAD7//3/AAABAAMAAAD8//3/AAABAAMAAAD9//3/AAABAAMAAAD+//3/AAABAAMAAAD///3/AAABAAMAAAAAAP3/AAABAAMAAAABAP3/AAABAAMAAAACAP3/AAABAAMAAAADAP3/AAABAAMAAAAEAP3/AAABAAMAAAAEAP7/AAABAAMAAAAEAP//AAABAAMAAAAEAAAAAAABAAMAAAAEAAEAAAABAAMAAAAEAAIAAAABAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAADAAAAAAAAAAMAAAACAAAAAAAAAAMAAAABAAAAAAAAAAMAAAABAP//AAAAAAMAAAABAP7/AAAAAAMAAAACAP7/AAAAAAMAAAACAP//AAAAAAMAAAADAP//AAAAAAMAAAADAP7/AAAAAAMAAAAAAP7/AAAAAAMAAAAAAP//AAAAAAMAAAD/////AAAAAAMAAAD///7/AAAAAAMAAAD+//7/AAAAAAMAAAD+////AAAAAAMAAAD9//7/AAAAAAMAAAD9////AAAAAAMAAAD8////AAAAAAMAAAD8//7/AAAAAAMAAAABAAIAAAACAAMAAAACAAIAAAACAAMAAAADAAIAAAACAAMAAAA=")
+tile_set = SubResource("TileSet_6so8p")
+
+[node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_q3nb6")]
+position = Vector2(-144, 64)
+
+[node name="LevelFinish" parent="." unique_id=1052556963 instance=ExtResource("3_824a3")]
+position = Vector2(27, 41)
+
+[node name="Label" type="Label" parent="." unique_id=1103264933]
+offset_left = 57.0
+offset_top = 69.0
+offset_right = 102.0
+offset_bottom = 92.0
+text = "death"
+label_settings = SubResource("LabelSettings_6so8p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1921672147]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1297921745]
+position = Vector2(88, 373)
+shape = SubResource("RectangleShape2D_6so8p")
