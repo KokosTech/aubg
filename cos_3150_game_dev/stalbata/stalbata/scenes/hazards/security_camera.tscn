@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://co7nfumd0qna4"]
+
+[ext_resource type="Script" uid="uid://0df1xuylrkr1" path="res://scripts/hazards/security_camera.gd" id="1_ym5uq"]
+[ext_resource type="Texture2D" uid="uid://5cbdfjii6n6i" path="res://assets/objects/security_camera.png" id="2_buyf5"]
+
+[node name="SecurityCamera" type="Node2D" unique_id=242858685]
+script = ExtResource("1_ym5uq")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1912892620]
+texture = ExtResource("2_buyf5")
+
+[node name="Cone" type="Polygon2D" parent="." unique_id=1856454427]
+polygon = PackedVector2Array(0, 0, 58.419724, 138.15619, 47.71039, 142.21013, 36.723022, 145.43527, 25.52163, 147.81287, 14.17152, 149.32906, 2.7388058, 149.97499, -8.70987, 149.74692, -20.107769, 148.64615, -31.388504, 146.67911)

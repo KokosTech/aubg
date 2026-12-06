@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="4_0x8kv"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="4_ihd3s"]
 [ext_resource type="PackedScene" uid="uid://1g5gxukb5cj0" path="res://scenes/objects/sofa_cover.tscn" id="6_1yyos"]
+[ext_resource type="PackedScene" uid="uid://co7nfumd0qna4" path="res://scenes/hazards/security_camera.tscn" id="8_i78ye"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
 size = Vector2(1920, 180)
@@ -64,6 +65,31 @@ position = Vector2(1813, 135)
 one_shot = true
 lines = Array[String](["This is the leader of the People's Republic of Bulgaria...", "Todor Zhivkov, also known as....", "The \"package\" I came to borrow.", "I've fallen too deep in the building...", "The archival basements with all blackmail documents.", "I better be careful!"])
 
+[node name="Cameras" type="Node2D" parent="." unique_id=855460202]
+position = Vector2(1456, 35)
+
+[node name="SecurityCamera" parent="Cameras" unique_id=242858685 instance=ExtResource("8_i78ye")]
+
+[node name="SecurityCamera2" parent="Cameras" unique_id=1643781696 instance=ExtResource("8_i78ye")]
+position = Vector2(-320, 0)
+sweep_deg = 45.0
+sweep_speed = 0.3
+
+[node name="SecurityCamera3" parent="Cameras" unique_id=769650402 instance=ExtResource("8_i78ye")]
+position = Vector2(-544, 0)
+sweep_deg = 75.0
+sweep_speed = 1.0
+fov_deg = 60.0
+
+[node name="SecurityCamera4" parent="Cameras" unique_id=1469680705 instance=ExtResource("8_i78ye")]
+position = Vector2(-928, 0)
+sweep_deg = 76.0
+sweep_speed = 1.09
+fov_deg = 46.56
+
+[node name="SecurityCamera5" parent="Cameras" unique_id=271732034 instance=ExtResource("8_i78ye")]
+position = Vector2(-1024, 0)
+
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("2_mi6dw")]
 position = Vector2(1871, 79)
 
@@ -92,3 +118,16 @@ position = Vector2(84, 124)
 next_level = "uid://6e85fvdni866"
 next_level_text = ""
 lines = Array[String]([])
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1659252274]
+
+[node name="RedTint" type="ColorRect" parent="HUD" unique_id=545370211]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.6901961, 0, 0, 0)
