@@ -1,4 +1,5 @@
 @tool
+
 extends Interactable
 
 const WRONG_LINES: Array[String] = ["Driver: What are you talking about?"]
@@ -15,10 +16,12 @@ const WRONG_LINES: Array[String] = ["Driver: What are you talking about?"]
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
 @onready var plate_label: Label = $PlateLabel
 
+
 func get_lines() -> Array[String]:
 	if is_contact and GameState.has_note:
 		return []
 	return lines if not lines.is_empty() else WRONG_LINES
+
 
 func _ready() -> void:
 	super._ready()

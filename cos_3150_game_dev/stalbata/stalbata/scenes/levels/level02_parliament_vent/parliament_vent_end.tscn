@@ -73,19 +73,19 @@ position = Vector2(-122, 64)
 [node name="LevelFinish" parent="." unique_id=1052556963 instance=ExtResource("3_824a3")]
 position = Vector2(27, 41)
 next_level = "uid://bx3cwjjo0clqg"
-next_level_text = "Deep in Parliament, ??:??"
-lines = Array[String](["I guess I got no choice but to jump", "Here goes nothing..."])
+next_level_text = "Deep in Parliament, 13:30"
+lines = Array[String](["I guess I got no choice but to jump...", "Here goes nothing..."])
 
-[node name="interactable" parent="." unique_id=1865664763 instance=ExtResource("6_4uwkj")]
+[node name="GoBack" parent="." unique_id=1865664763 instance=ExtResource("6_4uwkj")]
 position = Vector2(-128, 41)
 one_shot = true
 lines = Array[String](["I can't go back now..."])
 
-[node name="CollisionShape2D" parent="interactable" index="0" unique_id=767417241]
+[node name="CollisionShape2D" parent="GoBack" index="0" unique_id=767417241]
 position = Vector2(-28.5, 0)
 shape = SubResource("RectangleShape2D_wmoqu")
 
-[node name="Prompt" parent="interactable" index="1" unique_id=861315064]
+[node name="Prompt" parent="GoBack" index="1" unique_id=861315064]
 position = Vector2(-21, -22)
 
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=595929667]
@@ -94,4 +94,4 @@ position = Vector2(-21, -22)
 position = Vector2(-170, 38)
 shape = SubResource("RectangleShape2D_ndve2")
 
-[editable path="interactable"]
+[editable path="GoBack"]

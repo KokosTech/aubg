@@ -1,5 +1,7 @@
 @tool
+
 extends Interactable
+
 
 @export var char_texture: Texture2D:
 	set(value):
@@ -12,12 +14,15 @@ extends Interactable
 		if is_node_ready():
 			_apply_look()
 
+
 @onready var sprite: Sprite2D = $Sprite
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
+
 
 func _ready() -> void:
 	super._ready()
 	_apply_look()
+
 
 func _apply_look() -> void:
 	if char_texture == null:

@@ -7,6 +7,10 @@ extends Node2D
 @onready var background: Sprite2D = $Background
 
 
+var STRANGER_DIALOGUE = ["Stranger from NDK: Stop right there, criminal scum!"]
+var NEXT_SCENE = "to_be_continued"
+
+
 func _wait_for_dialogue() -> void:
 	await get_tree().process_frame
 	while Dialogue.is_dialogue_active:
@@ -29,6 +33,7 @@ func _ready() -> void:
 	tw.tween_property(guard, "global_position:x", player.global_position.x + 40.0, 1.5)
 	await tw.finished
 	await get_tree().create_timer(0.4).timeout
-	Dialogue.start_dialogue(["GUARD: Stop right there, criminal scum!"])
+	
+	Dialogue.start_dialogue(STRANGER_DIALOGUE)
 	await _wait_for_dialogue()
-	SceneManager.change_scene("to_be_continued", "")
+	SceneManager.change_scene(NEXT_SCENE, "")

@@ -5,34 +5,42 @@ extends Node2D
 @export var camera_right := 3
 @export var camera_bottom := 1080
 
+
 @export var note_flag: Interactable    
 @export var plate := "CB 4867 MH"
-@export var next_title := "Parliament, 23:15"
+@export var next_title := "Parliament, 11:00"
+
 
 @onready var camera: Camera2D = $Player/Camera2D
 @onready var background: Sprite2D = $Background
 
+
 const FLAG_TEXT := {
-	"FlagPoleL": ["Our flag. Still here."],
-	"FlagPoleR": ["Twelve stars. None of them are helping tonight."],
+	"FlagPoleL": ["Our flag. Surprisingly. Still here."],
+	"FlagPoleR": ["Hammer and Sickle. Would've been useful if I were a farmer."],
 	"FlagPoleC": ["Someone has left a note here - CB 4867 MH"]
 }
 
+
 const TAXI_LINES: Array[String] = [
-	"Driver: Get in. Don't talk.",
-	"Driver: Front door is a waste of time. Try the back.",
-	"Driver: There's a vent near the roof. Good luck.",
+	"Driver: Deeba, be quiet. What took you so long?",
+	"Driver: Were you followed? Are you sure?",
+	"Driver: Hop right it, I've already got the meter up and running!",
+	"Driver: FYI - There's a vent near the roof. Good luck, Pattinson.",
 ]
+
 
 func _wait_for_dialogue() -> void:
 	await get_tree().process_frame
 	while Dialogue.is_dialogue_active:
 		await get_tree().process_frame
 		
+		
 func _on_plain_flag(flag_name: String) -> void:
 	var lines: Array[String] = []
 	lines.assign(FLAG_TEXT[flag_name])
 	Dialogue.start_dialogue(lines)
+	
 	
 func _on_note_flag(flag_name: String) -> void:
 	_on_plain_flag(flag_name)
@@ -40,7 +48,6 @@ func _on_note_flag(flag_name: String) -> void:
 	GameState.has_note = true
 	
 	
-
 func _on_taxi(taxi) -> void:
 	if not taxi.is_contact or not GameState.has_note:
 		return
@@ -51,6 +58,7 @@ func _on_taxi(taxi) -> void:
 	for p in get_tree().get_nodes_in_group("player"):
 		p.can_move = false
 	SceneManager.change_scene("parliament_front", next_title)
+
 
 func _ready():
 	var rect := background.get_global_transform() * background.get_rect()
@@ -75,6 +83,3 @@ func _ready():
 	for taxi in get_tree().get_nodes_in_group("taxis"):
 		taxi.interacted.connect(_on_taxi.bind(taxi))
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

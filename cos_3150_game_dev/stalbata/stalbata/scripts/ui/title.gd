@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _on_start() -> void:
 	start_button.disabled = true
-	SceneManager.change_scene("intro", "September 9th 2005")
+	SceneManager.change_scene("intro", "September 9th, 2005")
 
 
 func _on_quit() -> void:

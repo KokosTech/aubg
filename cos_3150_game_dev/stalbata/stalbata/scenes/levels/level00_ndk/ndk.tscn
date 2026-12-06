@@ -52,9 +52,6 @@ one_shot = true
 position = Vector2(-20.5, 0)
 shape = SubResource("RectangleShape2D_3hof7")
 
-[node name="Prompt" parent="Environment/FlagPoleR" index="1" unique_id=861315064]
-visible = false
-
 [node name="Sprite2D" type="Sprite2D" parent="Environment/FlagPoleR" unique_id=1754420667]
 show_behind_parent = true
 position = Vector2(-20, -47)
@@ -68,9 +65,6 @@ one_shot = true
 position = Vector2(-20, 0)
 shape = SubResource("RectangleShape2D_2p5w6")
 
-[node name="Prompt" parent="Environment/FlagPoleC" index="1" unique_id=861315064]
-visible = false
-
 [node name="Sprite2D" type="Sprite2D" parent="Environment/FlagPoleC" unique_id=1486694862]
 show_behind_parent = true
 position = Vector2(-20, -47)
@@ -83,9 +77,6 @@ one_shot = true
 [node name="CollisionShape2D" parent="Environment/FlagPoleL" index="0" unique_id=767417241]
 position = Vector2(-20.5, 0)
 shape = SubResource("RectangleShape2D_7oc2a")
-
-[node name="Prompt" parent="Environment/FlagPoleL" index="1" unique_id=861315064]
-visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Environment/FlagPoleL" unique_id=1186428576]
 show_behind_parent = true
@@ -122,7 +113,7 @@ shape = SubResource("RectangleShape2D_jdcra")
 position = Vector2(639, 97)
 char_texture = ExtResource("8_7oc2a")
 one_shot = true
-lines = Array[String](["Looking for the flag poles? Go right ahead!"])
+lines = Array[String](["Stranger: Looking for the flag poles? Go right ahead!"])
 
 [node name="CabStation" type="Node2D" parent="." unique_id=496550653]
 

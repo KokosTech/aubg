@@ -12,7 +12,3 @@ func _ready() -> void:
 	camera.limit_right = int(rect.end.x)
 	camera.limit_bottom = int(rect.end.y)
 	camera.reset_smoothing()
-
-
-func _process(delta: float) -> void:
-	pass

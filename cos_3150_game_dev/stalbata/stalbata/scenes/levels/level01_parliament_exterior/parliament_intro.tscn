@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://di1r57a2vgd4k"]
 
 [ext_resource type="Texture2D" uid="uid://dpqom5xs5tx6l" path="res://assets/environmenrs/level01_parliament_exterior/parliament_intro_bg.png" id="1_54usj"]
-[ext_resource type="Script" uid="uid://dq678ul3vhrcn" path="res://scripts/levels/ndk.gd" id="1_exe0b"]
+[ext_resource type="Script" uid="uid://it7quk6v58wj" path="res://scripts/camera_bounds.gd" id="1_o3ecx"]
 [ext_resource type="Texture2D" uid="uid://cxplqe6gli5ok" path="res://assets/tilesets/yellow_pave.png" id="2_ekeuu"]
 [ext_resource type="PackedScene" uid="uid://bxb50xu5gq7op" path="res://scenes/player/player.tscn" id="3_mog1s"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="4_ysqi4"]
 [ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="5_g8aqr"]
+[ext_resource type="FontFile" uid="uid://cy686kuovpys0" path="res://assets/fonts/font.ttf" id="5_o3ecx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6so8p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
 size = Vector2(320, 20)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
+font = ExtResource("5_o3ecx")
+font_size = 6
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ndve2"]
 size = Vector2(20, 184)
 
 [node name="ParliamentParkour" type="Node2D" unique_id=1157926618]
 texture_filter = 1
-script = ExtResource("1_exe0b")
+script = ExtResource("1_o3ecx")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=209871294]
 texture_filter = 1
@@ -43,10 +48,20 @@ shape = SubResource("RectangleShape2D_6so8p")
 
 [node name="interactable" parent="." unique_id=1865664763 instance=ExtResource("4_ysqi4")]
 position = Vector2(166, 139)
-lines = Array[String](["Front door's not gonna work for me", "I should try through the back"])
+lines = Array[String](["Front door's not gonna work for me...", "I should try through the back."])
 
 [node name="Prompt" parent="interactable" index="1" unique_id=861315064]
 position = Vector2(-21, -22)
+
+[node name="PhotoCredit" type="Label" parent="." unique_id=38839309]
+offset_left = 229.0
+offset_top = 2.0
+offset_right = 320.0
+offset_bottom = 10.0
+text = "Photo Credit: Kaloyan Doychinov (me)"
+label_settings = SubResource("LabelSettings_6so8p")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("3_mog1s")]
 position = Vector2(13, 164)

@@ -10,7 +10,7 @@ font_size = 6
 font_color = Color(1, 1, 1, 0.54509807)
 
 [sub_resource type="LabelSettings" id="LabelSettings_i2l1n"]
-line_spacing = -0.42
+line_spacing = -0.5
 font = ExtResource("2_4bx60")
 font_size = 8
 
@@ -49,8 +49,8 @@ grow_vertical = 2
 texture = ExtResource("1_yjqpq")
 
 [node name="Screen" type="VBoxContainer" parent="Phone" unique_id=1437949290]
-custom_minimum_size = Vector2(46, 47)
-custom_maximum_size = Vector2(46, 47)
+custom_minimum_size = Vector2(46, 48)
+custom_maximum_size = Vector2(46, 48)
 layout_mode = 0
 offset_left = 14.0
 offset_top = 54.0
@@ -67,7 +67,7 @@ uppercase = true
 [node name="Text" type="Label" parent="Phone/Screen" unique_id=435295578]
 layout_mode = 2
 size_flags_vertical = 3
-text = "The quick brown fox jumped over the lazy dog"
+text = "The quick brown fox jumped over the lazy dog bla bla"
 label_settings = SubResource("LabelSettings_i2l1n")
 autowrap_mode = 2
 uppercase = true
