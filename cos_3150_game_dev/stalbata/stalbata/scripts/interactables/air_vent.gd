@@ -1,20 +1,25 @@
 @tool
+
+
 extends Area2D
 
-@export var lift := 1400.0          # upward acceleration (your gravity is about 600)
-@export var max_rise := 140.0       # top upward speed
+
+@export var lift := 1400.0
+@export var max_rise := 140.0
 @export var width := 32.0:
 	set(v):
 		width = v
 		if is_node_ready():
 			_apply()
-@export var height := 96.0:         # how high the air column reaches
+@export var height := 96.0:
 	set(v):
 		height = v
 		if is_node_ready():
 			_apply()
 
+
 @onready var shape_node: CollisionShape2D = $CollisionShape2D
+
 
 # The node's origin is the bottom center: put it on top of the ground.
 func _ready() -> void:
@@ -23,11 +28,13 @@ func _ready() -> void:
 	set_collision_mask_value(2, true)
 	_apply()
 
+
 func _apply() -> void:
 	var r := RectangleShape2D.new()
 	r.size = Vector2(width, height)
 	shape_node.shape = r
 	shape_node.position = Vector2(0, -height / 2.0)
+
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
