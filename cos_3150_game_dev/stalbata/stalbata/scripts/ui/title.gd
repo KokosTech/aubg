@@ -13,8 +13,8 @@ func _ready() -> void:
 
 
 func _on_start() -> void:
-	start_button.disabled
-	SceneManager.change_scene("intro", "September 11th 2028")
+	start_button.disabled = true
+	SceneManager.change_scene("intro", "September 9th 2005")
 
 
 func _on_quit() -> void:

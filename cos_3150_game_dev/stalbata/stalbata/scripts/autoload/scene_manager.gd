@@ -8,7 +8,9 @@ const SCENES := {
 	"parliament_front": "res://scenes/levels/level01_parliament_exterior/parliament_intro.tscn",
 	"parliament_wall": "res://scenes/levels/level01_parliament_exterior/parliament_pk.tscn",
 	"parliament_vents": "res://scenes/levels/level02_parliament_vent/parliament_vent.tscn",
+	"parliament_vents_end": "res://scenes/levels/level02_parliament_vent/parliament_vent_end.tscn",
 	"parliament_basement": "res://scenes/levels/level03_parliament_basement/parliament_basement.tscn",
+	"parliament_basement_end": "res://scenes/levels/level03_parliament_basement/parliament_end_cutscene.tscn",
 	"to_be_continued": "res://scenes/ui/to_be_continued.tscn",
 }
 

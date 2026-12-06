@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dpbq03ys80qmx"]
 
 [ext_resource type="Script" uid="uid://d0bmgbmwnygrq" path="res://scripts/ui/title.gd" id="1_4v1qu"]
-[ext_resource type="Texture2D" uid="uid://dl67tb6826bla" path="res://assets/ui/title.png" id="1_t6us6"]
+[ext_resource type="Texture2D" uid="uid://cij6rdpp4e5xi" path="res://assets/ui/title_screen_bg.png" id="2_4v1qu"]
 [ext_resource type="FontFile" uid="uid://cy686kuovpys0" path="res://assets/fonts/font.ttf" id="2_g80e2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6so8p"]
 font = ExtResource("2_g80e2")
+font_size = 26
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.29411766)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s1drf"]
 
@@ -27,16 +30,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_t6us6")
+texture = ExtResource("2_4v1qu")
 
 [node name="Logo" type="Label" parent="." unique_id=1617642763]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 49.0
-offset_bottom = 65.0
+offset_left = 2.0
+offset_top = 52.0
+offset_right = 2.0
+offset_bottom = 79.0
 grow_horizontal = 2
-text = "Stalbata Logo"
+text = "Stalbata "
 label_settings = SubResource("LabelSettings_6so8p")
 horizontal_alignment = 1
 vertical_alignment = 1
