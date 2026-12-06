@@ -16,9 +16,17 @@ var climb_speed_mult := 1.0
 
 var hiding_zones := 0
 
+var can_move = true
 
 func _physics_process(delta: float) -> void:	
+	if not can_move:
+		velocity.x = 0.0
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		move_and_slide()
+		return
 	# Ladders and pipes: W or S grabs, A or D lets go
+	
 	var vert := Input.get_axis("jump", "move_down")
 	var sideways := Input.get_axis("move_right", "move_left")
 	if climb_zones > 0 and not climbing and vert != 0.0 and sideways == 0.0:

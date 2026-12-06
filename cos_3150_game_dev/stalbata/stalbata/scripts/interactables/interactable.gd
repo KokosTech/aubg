@@ -22,6 +22,12 @@ func disable() -> void:
 	
 func get_lines() -> Array[String]:
 	return lines 
+	
+func force_trigger():
+	var to_say := get_lines()
+	if not to_say.is_empty():
+		Dialogue.start_dialogue(to_say)
+
 
 func _on_enter(body: Node2D) -> void:
 	if body.is_in_group("Player"):

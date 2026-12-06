@@ -6,15 +6,17 @@ const SCENES := {
 	#"ndk_subway": "res://scenes/levels/level00_ndk/subway.tscn",
 	"ndk": "res://scenes/levels/level00_ndk/ndk.tscn",
 	"parliament_front": "res://scenes/levels/level01_parliament_exterior/parliament_intro.tscn",
-	#"parliament_wall": "res://scenes/levels/level01_parliament_exterior/parkour.tscn",
-	#"parliament_vents": "res://scenes/levels/level02_parliament_vent/vents.tscn",
-	#"parliament_basement": "res://scenes/levels/level03_parliament_basement/basement.tscn",
-	#"to_be_continued": "res://scenes/ui/to_be_continued.tscn",
+	"parliament_wall": "res://scenes/levels/level01_parliament_exterior/parliament_pk.tscn",
+	"parliament_vents": "res://scenes/levels/level02_parliament_vent/parliament_vent.tscn",
+	"parliament_basement": "res://scenes/levels/level03_parliament_basement/parliament_basement.tscn",
+	"to_be_continued": "res://scenes/ui/to_be_continued.tscn",
 }
 
 
 @onready var fade: ColorRect = $Fade
 @onready var title: Label = $Title
+
+
 var busy := false
 
 func _ready() -> void:

@@ -144,7 +144,7 @@ position = Vector2(320, 144)
 position = Vector2(84, 124)
 next_level = "uid://6e85fvdni866"
 next_level_text = ""
-lines = Array[String]([])
+lines = Array[String](["Hopefully no surprise awaits me..."])
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1659252274]
 
