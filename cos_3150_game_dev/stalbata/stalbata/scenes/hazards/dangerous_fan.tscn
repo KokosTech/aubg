@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b8ce2bk45jb11"]
+
+[ext_resource type="Script" uid="uid://nw0ooonj56ek" path="res://scripts/hazards/dangerous_fan.gd" id="1_xmqm5"]
+
+[node name="DangerousFan" type="Area2D" unique_id=879580683]
+script = ExtResource("1_xmqm5")

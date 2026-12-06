@@ -36,7 +36,8 @@ func _on_body_exited(body: Node2D):
 func _wait_for_dialogue() -> void:
 	await get_tree().process_frame
 	while Dialogue.is_dialogue_active:
-		await get_tree().process_frame
+		if get_tree():
+			await get_tree().process_frame
 
 func _unhandled_input(event):
 	if player_inside and event.is_action_pressed("interact"):
