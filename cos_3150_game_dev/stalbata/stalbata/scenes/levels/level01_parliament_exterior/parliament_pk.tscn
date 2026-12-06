@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bl26ndfbmyjm" path="res://assets/tilesets/wall_like.png" id="5_7gwg2"]
 [ext_resource type="PackedScene" uid="uid://cjswj1gscilsy" path="res://scenes/inreractables/interactable.tscn" id="6_sweip"]
 [ext_resource type="Texture2D" uid="uid://cquhtixhktb4d" path="res://assets/tilesets/bin.png" id="6_wpgkk"]
+[ext_resource type="PackedScene" uid="uid://c5om5xlw5csp6" path="res://scenes/inreractables/level_finish.tscn" id="8_miw5d"]
+[ext_resource type="Texture2D" uid="uid://bhchlpxhkm664" path="res://assets/objects/big_vent.png" id="8_w4hmt"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6so8p"]
 size = Vector2(576, 640)
@@ -54,6 +56,10 @@ texture_region_size = Vector2i(32, 32)
 1:2/0 = 0
 1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:2/0/physics_layer_0/polygon_0/one_way = true
+1:1/0 = 0
+1:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-0.5, -16, -0.5, -4.2783213, -0.5, 16, -16, 16, -16, -16)
+1:0/0 = 0
+1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(17, -16, 16, -5, 16, 16, 0, 16, 0.5, -16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w4hmt"]
 texture = ExtResource("6_wpgkk")
@@ -72,6 +78,9 @@ sources/0 = SubResource("TileSetAtlasSource_7gwg2")
 sources/2 = SubResource("TileSetAtlasSource_sweip")
 sources/3 = SubResource("TileSetAtlasSource_wpgkk")
 sources/4 = SubResource("TileSetAtlasSource_w4hmt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miw5d"]
+size = Vector2(40.5, 43)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6so8p"]
 size = Vector2(20, 641)
@@ -109,7 +118,7 @@ position = Vector2(122, 77)
 shape = SubResource("RectangleShape2D_13j8m")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment" unique_id=902710081]
-tile_map_data = PackedByteArray("AAAHAAsAAAAAAAAAAAAJAAoAAAAAAAAAAAAGAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAAAAsAAAAAAAAAAAADAAwAAgAAAAAAAAAEAAwAAgAAAAAAAAAFAAwAAgAAAAAAAAAGAAwAAgAAAAAAAAAHAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAALAAwAAgAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAgAAAAAAAAALABEAAwABAAIAAAAMABEAAwABAAIAAAANABEAAwABAAIAAAAOABEAAwABAAIAAAAPABEAAwABAAIAAAAQABEAAwABAAIAAAARABEAAwABAAIAAAAFAAYAAgAAAAAAAAANAAYAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAgAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAgAAAAAAAAAFAAUAAgAAAAAAAAANAAUAAgAAAAAAAAAPAAQAAAAAAAAAAAAQAAIAAAAAAAAAAAAJAAUAAAAAAAAAAAABAAYAAAAAAAAAAAAPAAUAAAAAAAAAAAAHAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAJAAQAAAAAAAAAAAADAAQAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAFAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAwAAgAAAAAAAAARABIABAAAAAAAAAAFABIABAAAAAAAAAAKABIABAAAAAAAAAAKABEAAwABAAIAAAAJABEAAwABAAIAAAAIABEAAwABAAIAAAAHABEAAwABAAIAAAAGABEAAwABAAIAAAAFABEAAwABAAIAAAAEABEAAwABAAIAAAADABEAAwABAAIAAAACABEAAwABAAIAAAABABEAAwABAAIAAAAAABEAAwABAAIAAAA=")
+tile_map_data = PackedByteArray("AAAHAAsAAAAAAAAAAAAJAAoAAAAAAAAAAAAGAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAAAAsAAAAAAAAAAAADAAwAAgAAAAAAAAAEAAwAAgAAAAAAAAAFAAwAAgAAAAAAAAAGAAwAAgAAAAAAAAAHAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAALAAwAAgAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAgAAAAAAAAALABEAAwABAAIAAAAMABEAAwABAAIAAAANABEAAwABAAIAAAAOABEAAwABAAIAAAAPABEAAwABAAIAAAAQABEAAwABAAIAAAARABEAAwABAAIAAAAFAAYAAgAAAAAAAAANAAYAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAYAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAgAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAgAAAAAAAAAFAAUAAwABAAEAAAANAAUAAwABAAAAAAAPAAQAAAAAAAAAAAAQAAIAAAAAAAAAAAAJAAUAAAAAAAAAAAABAAYAAAAAAAAAAAAPAAUAAAAAAAAAAAAHAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAJAAQAAAAAAAAAAAADAAQAAAAAAAAAAAABAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAFAAIAAgAAAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAJAAIAAgAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAgAAAAAAAAAOAAwAAgAAAAAAAAARABIABAAAAAAAAAAFABIABAAAAAAAAAAKABIABAAAAAAAAAAKABEAAwABAAIAAAAJABEAAwABAAIAAAAIABEAAwABAAIAAAAHABEAAwABAAIAAAAGABEAAwABAAIAAAAFABEAAwABAAIAAAAEABEAAwABAAIAAAADABEAAwABAAIAAAACABEAAwABAAIAAAABABEAAwABAAIAAAAAABEAAwABAAIAAAA=")
 tile_set = SubResource("TileSet_ndve2")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
@@ -134,6 +143,23 @@ position = Vector2(578, 583)
 one_shot = true
 lines = Array[String](["You should be going somewhere (up)"])
 
+[node name="LevelFinish" parent="Environment" unique_id=1052556963 instance=ExtResource("8_miw5d")]
+next_level = "uid://btl6m6uvedc1s"
+next_level_text = "Parliament Vents, 12:30"
+lines = Array[String](["Let's hope it doesn't blow me away"])
+
+[node name="CollisionShape2D" parent="Environment/LevelFinish" index="0" unique_id=1808343947]
+position = Vector2(8.75, 39.5)
+shape = SubResource("RectangleShape2D_miw5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/LevelFinish" unique_id=1850586]
+position = Vector2(34, 34)
+texture = ExtResource("8_w4hmt")
+
+[node name="Prompt" parent="Environment/LevelFinish" index="2" unique_id=230645629]
+z_index = 10
+position = Vector2(14.5, 22)
+
 [node name="LevelBounds" type="StaticBody2D" parent="." unique_id=1921672298]
 
 [node name="RightWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1930193244]
@@ -145,4 +171,6 @@ position = Vector2(-10, 325.5)
 shape = SubResource("RectangleShape2D_ndve2")
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("1_yvtfc")]
-position = Vector2(24, 603)
+position = Vector2(112, 131)
+
+[editable path="Environment/LevelFinish"]

@@ -46,7 +46,6 @@ position = Vector2(166, 139)
 lines = Array[String](["Front door's not gonna work for me", "I should try through the back"])
 
 [node name="Prompt" parent="interactable" index="1" unique_id=861315064]
-visible = false
 position = Vector2(-21, -22)
 
 [node name="Player" parent="." unique_id=1847804509 instance=ExtResource("3_mog1s")]
@@ -57,6 +56,8 @@ position = Vector2(13, 164)
 [node name="LevelFinish" parent="LevelBounds" unique_id=1052556963 instance=ExtResource("5_g8aqr")]
 position = Vector2(329, 141)
 next_level = "uid://bqanvkynaotd7"
+next_level_text = ""
+lines = Array[String]([])
 
 [node name="Right Wall" type="CollisionShape2D" parent="LevelBounds" unique_id=1360812648]
 position = Vector2(330, 92)

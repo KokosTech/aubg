@@ -12,6 +12,9 @@ visibility_layer = 4
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_v5ber")
+next_level = null
+next_level_text = null
+lines = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1808343947]
 position = Vector2(-21, 0)
