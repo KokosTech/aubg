@@ -3,9 +3,9 @@ extends CharacterBody2D
 class_name Player
 
 
-@export var speed: float = 100.0
+@export var speed: float = 220.0
 @export var jump_velocity: float = -220.0
-@export var jump_strength: float = 1.23
+@export var jump_strength: float = 1.2
 
 
 @onready var sprite = $Sprite2D
@@ -17,6 +17,14 @@ const CLIMB_SPEED := 60.0
 var climb_zones := 0
 var climbing := false
 var climb_speed_mult := 1.0
+
+# to fix in-game jumping (youtube 4Vhcqh9S2LM)
+const COYOTE_TIME := 0.10
+var coyote_timer := 0.0
+
+# yt comment - personally, i find Jump Buffers just as, if not more, useful than Coyote Timers. Jump Buffers are especially super useful for speedy games.
+const JUMP_BUFFER_TIME := 0.12
+var jump_buffer_timer := 0.0
 
 var hiding_zones := 0
 
@@ -58,9 +66,16 @@ func _physics_process(delta: float) -> void:
 	
 	var web := minf(climb_speed_mult, 1.0) if climb_zones > 0 else 1.0   # 
 	
+	# Add Coyote
 	
+	if is_on_floor():
+		coyote_timer = COYOTE_TIME
+	else:
+		coyote_timer -= delta
+		
+		
 	# Add the gravity.
-	
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta * web
 		
@@ -68,27 +83,35 @@ func _physics_process(delta: float) -> void:
 		velocity.y = minf(velocity.y, 100.0 * web)
 
 
+	# Add jump buffer
+	
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = JUMP_BUFFER_TIME
+	else:
+		jump_buffer_timer -= delta
+
 	# Handle jump.
 	
 	# short
 	if Input.is_action_just_released("jump") and velocity.y < 0.0 and not climbing:
 		velocity.y *= 0.5
 		
-	# normal
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		velocity.y = jump_velocity * jump_strength
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
 
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	
-	var direction := Input.get_axis("move_right", "move_left")
-		
+	var direction := Input.get_axis("move_left", "move_right")
+
 	if direction:
-		sprite.flip_h = direction > 0
-		velocity.x = direction * jump_velocity * web
+		sprite.flip_h = direction < 0
+		velocity.x = direction * speed * web
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, speed * web)
 
 	move_and_slide()
 	
