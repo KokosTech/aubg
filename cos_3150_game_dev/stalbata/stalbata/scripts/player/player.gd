@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Player
 
 
-@export var speed: float = 220.0
+@export var speed: float = 210.0
 @export var jump_velocity: float = -220.0
 @export var jump_strength: float = 1.2
 
